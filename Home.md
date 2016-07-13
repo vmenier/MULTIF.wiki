@@ -1,7 +1,9 @@
 Welcome to the MULTIF wiki!
 
 
-## Description of input/output files
+![](http://stanford.edu/~menier/MULTIF/multif_io.png)
+
+## Input/output files
 
 ### optim_params.cfg
 
