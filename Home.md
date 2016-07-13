@@ -1,7 +1,8 @@
-Welcome to the MULTIF wiki!
+MULTIF is a python module which makes it possible to define and run all fidelity levels of the nozzle model, from a quasi-1D to more complex CFD simulations.
 
 
 ![](http://stanford.edu/~menier/MULTIF/multif_io.png)
+
 
 ## Input/output files
 
@@ -19,3 +20,13 @@ This file is the interface between the nozzle model and the optimizer. It provid
 ### output_functions.dat
 
 This file contains the output functions to the nozzle model, such as specified in the .cfg file: thrust, cycles to failure, volume, etc.
+
+## Running the nozzle model
+
+The nozzle model can be run using the following command line:
+
+```
+  $ python runModel.py -f optim_params.cfg -l 1
+```
+
+where the inline parameter ` -l ` specifies which level of fidelity among those defined in the .cfg file is to be run.
