@@ -1,3 +1,5 @@
+
+
 The medium fidelity code requires Gmsh ([http://gmsh.info](http://gmsh.info)), the open-source mesh generator, as well as SU2 ([http://su2.stanford.edu](http://su2.stanford.edu)), the CFD flow solver developed at Stanford.
 
 Both these codes are called by the Matlab function `nozzleCFD.m`. Note that it is important that the environment is set properly, i.e. that the PATH variable points to the bin directories of both Gmsh and SU2.
