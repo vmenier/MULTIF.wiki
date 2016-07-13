@@ -15,3 +15,7 @@ This configuration file is all the user needs to modify to setup a nozzle optimi
 ### input_dv.dat 
 
 This file is the interface between the nozzle model and the optimizer. It provides the list of input design variables, which must be consistent with those defined in the .cfg file. It can be a Dakota file (params.in), in which case it also specifies whether to compute gradients.
+
+### output_functions.dat
+
+This file contains the output functions to the nozzle model, such as specified in the .cfg file: thrust, cycles to failure, volume, etc.
