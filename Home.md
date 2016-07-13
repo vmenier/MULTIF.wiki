@@ -4,3 +4,13 @@ A single python script (`runModel.py`) is called for all fidelity levels, which 
 
 ![](http://stanford.edu/~menier/MULTIF/multif_io.png)
 
+
+## Running the nozzle model
+
+The nozzle model can be run using the following command line:
+
+```
+  $ python runModel.py -f optim_params.cfg -l 1
+```
+
+where the inline parameter ` -l ` specifies which level of fidelity among those defined in the .cfg file is to be run.
