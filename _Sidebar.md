@@ -1,3 +1,3 @@
 * [[Home]]
-* [[Input - Output Files]]
+* [[Input-Output Files]]
 * [[Example]]
