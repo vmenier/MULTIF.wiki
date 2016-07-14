@@ -1,15 +1,65 @@
+Running the nozzle model requires the following elements to be installed:
+
+* meshutils : a 
+* 
+
+## meshutils
+
+Meshutils is a simple C code embedded in the MULTIF python module. It computes the nozzle shape parameterization and performs all the pre- post-processing operations. The C functions are called directly called from python.
+
+To compile meshutils, one must first change the current directory to the one containing the core of multif:
+
+`
+$ cd /Path/to/MULTIF/multif/
+`
+
+Then, one must run the following command:
+
+`
+$ python setup.py build_ext --inplace
+`
+
+This will compile meshutils and create a python module to be imported in multif.
+
+**NB:** Running the setup requires to have SWIG installed. SWIG is a widely used software development tool that connects programs written in C with python. More information: [http://www.swig.org](http://www.swig.org)
 
 
-The medium fidelity code requires Gmsh ([http://gmsh.info](http://gmsh.info)), the open-source mesh generator, as well as SU2 ([http://su2.stanford.edu](http://su2.stanford.edu)), the CFD flow solver developed at Stanford.
-
-Both these codes are called by the Matlab function `nozzleCFD.m`. Note that it is important that the environment is set properly, i.e. that the PATH variable points to the bin directories of both Gmsh and SU2.
 
 ## SU2
 
-One can either download SU2 binaries or build it from the source code. All the information needed to install SU2 can be found here: [https://github.com/su2code/SU2/wiki/Installation](https://github.com/su2code/SU2/wiki/Installation)
+A custom version of SU2 is available on github:
+
+``
+$ git clone -b darpa https://github.com/vmenier/SU2.git
+``
+
+All the information needed to compile SU2 can be found here: [https://github.com/su2code/SU2/wiki/Installation](https://github.com/su2code/SU2/wiki/Installation)
 
 Specific information for windows users: [https://github.com/su2code/SU2/wiki/Windows-Installation](https://github.com/su2code/SU2/wiki/Windows-Installation)
 
+This version of SU2 includes a local under-relaxation coefficient and a local CFL value for implicit simulations. To enable them, the following options were added to the configuration file:
+
+```
+
+ % ---- Local CFL options ----
+
+ % Activate local CFL? (YES/NO)
+ CFL_ADAPT_LOCAL= YES
+
+ % Parameters of the adaptive CFL number (factor down, factor up, CFL min value,   
+ %                                        CFL max value )       
+ CFL_ADAPT_LOCAL_PARAM= ( 0.1, 1.5, 1e-12, 30.0 ) 
+
+ % ---- Under-relaxation options ----
+ 
+ % Activate local under-relaxation? (YES/NO)
+ RELAXATION_LOCAL= YES
+
+ % Maximum local variation percentage of the density at each time step,
+ % and minimum value for the density
+ HARD_LIMITING_PARAM= (0.25, 1e-5)
+
+```
 
 ## Gmsh
 
@@ -17,3 +67,7 @@ Gmsh can also be installed by either downloading one of the binaries available (
 
 Note that if you are a mac user, you can install Gmsh using Homebrew ([http://brew.sh](http://brew.sh)) by running the following command line:
 `brew install gmsh`
+
+## AEROS
+
+Aero-S is the general-purpose finite element code developed by the FRG at Stanford.
