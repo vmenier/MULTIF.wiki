@@ -7,7 +7,7 @@ Running the nozzle model requires the following elements to be installed:
 
 ## meshutils
 
-Meshutils is a simple C code embedded in the MULTIF python module. It computes the nozzle shape parameterization and performs all the pre- post-processing operations. The C functions are directly called from python.
+Meshutils is a simple in-house C code embedded in the MULTIF python module. It computes the nozzle shape parameterization and performs all the pre- post-processing operations. The C functions are directly called from python.
 
 To compile meshutils, first change the current directory to the one containing the core of multif:
 
