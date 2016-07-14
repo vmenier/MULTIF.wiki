@@ -1,6 +1,6 @@
 Running the nozzle model requires the following elements to be installed:
 
-* meshutils : a simple C code embedded in MULTIF used for CAD and pre-/post-processing, 
+* meshutils : a simple in-house C code embedded in MULTIF used for CAD and pre-/post-processing, 
 * SU2 : CFD code developed at Stanford, 
 * GMsh : an open source mesh generator, 
 * AEROS : finite element code developed at Stanford.
