@@ -11,10 +11,10 @@ Meshutils is a simple C code embedded in the MULTIF python module. It computes t
 
 To compile meshutils, one must first change the current directory to the one containing the core of multif:
 
-`
+```
 $ cd /Path/to/MULTIF
 $ cd multif/
-`
+```
 
 Then, one must run the following command:
 
