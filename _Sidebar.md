@@ -1,4 +1,5 @@
 * [[Home]]
 * [[Installation]]
 * [[Input-Output Files]]
+** [[Configuration File]]
 * [[Example]]
