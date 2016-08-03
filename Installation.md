@@ -18,9 +18,9 @@ $ cd multif/
 
 Then, run the following command, which require to specify the location of the Gmsh include files and library.
 
-`
+```
 $ python setup.py build_ext --inplace --include-dirs=/path/to/Gmsh/include/gmsh --library-dirs=/path/to/Gmsh/install/lib
-`
+```
 
 This will compile meshutils and create a python module to be imported in multif.
 
