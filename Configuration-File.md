@@ -75,6 +75,9 @@ The complete list of bspline coefficients and knots must be provided by ``GEOM_W
 If ``WALL`` is listed in ``DV_LIST``, the user must also specify which of the coefficients are design variables. 
 Here for instance, we must define 21 design variables using ``GEOM_WALL_COEFS_DV``. This option takes as many numbers as there are coefficients. 0 means that the corresponding coefficient is not a design variable. Otherwise, it corresponds to the i-th wall design variable. Note that one design variable can be applied to different coefficients.
 
+### Output variables
+
+The list of desired output variables is specified using the keyword ``OUTPUT_FUNCTIONS``. Four variables are available: thrust, nozzle volume, maximal values of the mechanical thermal stresses on the nozzle wall.
 
 
 
