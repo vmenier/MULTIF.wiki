@@ -1,16 +1,23 @@
+# Input Files
 
-### optim_params.cfg
+Example input files can be found in the examples subdirectory of MULTI-F.
+
+### Config File (ex: optim_params.cfg)
 
 This configuration file is all the user needs to modify to setup a nozzle optimization. It makes it possible to:
 * define a hierarchy of fidelity levels (governing equations, mesh resolution, error tolerance etc.),
 * define the input design variables to the model (e.g. control points, flow conditions) and the output functions (thrust, cycles to failure, etc.),
-* specify various parameters to the simulation: mission, nozzle structure (number of baffles), parallel options, I/O format, etc.
+* specify various parameters to the simulation: mission, nozzle structure, parallel options, I/O format, etc.
 
-### input_dv.dat 
+### Input File (ex: input_dv.dat)
 
-This file is the interface between the nozzle model and the optimizer. It provides the list of input design variables, which must be consistent with those defined in the .cfg file. It can be a Dakota file (params.in), in which case it also specifies whether to compute gradients.
+This file is the interface between the nozzle model and the optimizer. It provides the list of input design variables, which must be consistent with those defined in the .cfg file. It can be a Dakota file (params.in), in which case it also specifies whether to compute gradients.  
 
-### output_functions.dat
+Note: If no input file is specified, then MULTI-F will run using the parameters specified in the config file. If a parameter has not been specified in the config file, then a baseline value is assumed by MULTI-F.  
 
-This file contains the output functions to the nozzle model, such as specified in the .cfg file: thrust, cycles to failure, volume, etc.
+# Output Files
+
+### Output File (ex: output.dat)
+
+This file contains the output responses for the nozzle model given the inputs specified by the the input file, and the problem and baseline parameters specified in the config file. The output functions (thrust, volume, weight, etc.) and output filename are specified in the config file.  
 
