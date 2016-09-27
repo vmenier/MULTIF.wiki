@@ -67,7 +67,7 @@ This version of SU2 includes a local under-relaxation coefficient and a local CF
 
 ## Gmsh
 
-Currently Gmsh must be compiled from the source code with openCASCADE support. To do so, obtain the Gmsh source code (see [http://gmsh.info/src/](http://gmsh.info/src/)) and ensure openCASCADE is installed (this can be done via package manager for Linux distributions, for example on Ubuntu the liboce-foundation-dev and/or liboce-modeling-dev packages suffice). On Linux, the following example set of instructions have been successfully used:  
+Currently Gmsh must be compiled from the source code with openCASCADE support. To do so, obtain the Gmsh source code (see [http://gmsh.info/src/](http://gmsh.info/src/)) and ensure openCASCADE is installed (this can be done via package manager for Linux distributions, for example on Ubuntu the liboce-foundation-dev and/or liboce-modeling-dev packages suffice). A bug has also been found in Gmsh, and a modified source file must be included before compilation. Contact us to obtain the file. Once this is done, on Linux, the following example set of instructions have been successfully used:  
 
 ```
 tar -zxvf gmsh-2.13.1-source.tgz  
@@ -84,6 +84,17 @@ make install
 Note that if you are a mac user, you can install Gmsh using Homebrew ([http://brew.sh](http://brew.sh)) by running the following command line:
 `brew install gmsh`
 
-## AEROS
+## AERO-S
 
-Aero-S is the general-purpose finite element code developed by the FRG at Stanford.
+AERO-S is the general-purpose finite element code developed by the FRG at Stanford. Installation instructions are included in the FEM-Manual.pdf found in the AERO-S source directory. A basic installation procedure is outlined below:
+
+1. Install flex and bison.
+2. Install Eigen3 ([http://eigen.tuxfamily.org](http://eigen.tuxfamily.org))
+   * Add SuiteSparse library and includes to CMAKE_LIBRARY_PATH and CMAKE_INCLUDE_PATH if necessary
+3. `cmake -DAERO=1 .`
+4. `make -j 8`
+   * Ensure all directories in CMakeCache.txt are correct and manually change them if necessary
+   *If errors arise related to UF_long and/or SuiteSparse_long being undefined, then add `typedef long UF_long;` to the top of eigen3/Eigen/src/CholmodSupport/CholmodSupport.h and `typedef long SuiteSparse_long;` to the top of eigen3/Eigen/src/SPQRSupport/SuiteSparseQRSupport.h
+   * For other C++11 related errors, add `-std=c++0xx` to CMakeLists.txt
+   * For certain errors with the GCC compilers, adding the compile flag `-fpermissive` will treat some errors as warnings
+   * For errors relating to `tbb`, add `-ltbb` and `-ltbbmalloc` to CMakeLists.txt
