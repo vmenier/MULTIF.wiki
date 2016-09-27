@@ -69,15 +69,15 @@ This version of SU2 includes a local under-relaxation coefficient and a local CF
 
 Currently Gmsh must be compiled from the source code with openCASCADE support. To do so, obtain the Gmsh source code (see [http://gmsh.info/src/](http://gmsh.info/src/)) and ensure openCASCADE is installed (this can be done via package manager for Linux distributions, for example on Ubuntu the liboce-foundation-dev and/or liboce-modeling-dev packages suffice). On Linux, the following example set of instructions have been successfully used:  
 
-`tar -zxvf gmsh-2.13.1-source.tgz  
+````tar -zxvf gmsh-2.13.1-source.tgz  
 mkdir gmsh-2.13.1-build  
-cd gmsh-2.13.1-build`  
-`cmake ../path/to/gmsh/source  
+cd gmsh-2.13.1-build  
+cmake ../path/to/gmsh/source  
 cmake -DENABLE_FLTK:BOOL=OFF -DCMAKE_INSTALL_PREFIX=/path/to/install/location .  
 cmake -DDEFAULT=0 -DENABLE_BUILD_LIB=1 -DENABLE_BUILD_SHARED=1 .  
 make lib  
 make shared  
-make install`  
+make install````  
 
 Note that if you are a mac user, you can install Gmsh using Homebrew ([http://brew.sh](http://brew.sh)) by running the following command line:
 `brew install gmsh`
