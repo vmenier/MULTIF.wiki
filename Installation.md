@@ -98,3 +98,5 @@ AERO-S is the general-purpose finite element code developed by the FRG at Stanfo
    * For other C++11 related errors, add `-std=c++0xx` to CMakeLists.txt
    * For certain errors with the GCC compilers, adding the compile flag `-fpermissive` will treat some errors as warnings
    * For errors relating to `tbb`, add `-ltbb` and `-ltbbmalloc` to CMakeLists.txt
+   * For errors related to `std::remainder`, a file may need to be edited. Contact us if this occurs.
+5. `make install`
