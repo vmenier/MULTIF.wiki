@@ -62,7 +62,7 @@ LOAD_LAYER_POISSON_RATIO, 1, LOAD_LAYER_THERMAL_CONDUCTIVITY, 2, LOAD_LAYER_THER
 1, INLET_TSTAG, 1, ATM_PRES, 1, ATM_TEMP, 1, HEAT_XFER_COEF_TO_ENV, 1)
 ```
 
-where the number given right next of each keyword is the number of design variables corresponding to the keyword. 
+where the number given on the right of each keyword is the number of design variables corresponding to the keyword. 
 
 ### Inner wall parameterization
 
@@ -97,7 +97,7 @@ LOAD_LAYER_THICKNESS_VALUES= (0.016, 0.016, 0.016, 0.016)
 
 specifies a constant thickness layer of 0.016 m.
 
-Material properties include ``_DENSITY``, ``_ELASTIC_MODULUS``, ``_POISSON_RATIO``, ``_THERMAL_CONDUCTIVITY``, and ``THERMAL_EXPANSION_COEF``. Some material properties can be specified as anisotropic with different properties in the axial and radial directions. For example:
+Material properties include ``_DENSITY``, ``_ELASTIC_MODULUS``, ``_POISSON_RATIO``, ``_THERMAL_CONDUCTIVITY``, and ``_THERMAL_EXPANSION_COEF``. Some material properties can be specified as anisotropic with different properties in the axial and radial directions. For example:
 
 ```
 LOAD_LAYER_ELASTIC_MODULUS= (162e9, 10e9)
