@@ -1,5 +1,7 @@
 # Options
 
+All numerical values should be input and are provided in SI units.
+
 ## Definition of fidelity levels
 
 A hierarchy of fidelity levels can be defined using the configuration using the following option:
