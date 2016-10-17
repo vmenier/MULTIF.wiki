@@ -1,5 +1,6 @@
 * [[Home]]
 * [[Installation]]
+  * [[Fluid-only installation]]
 * [[Input-Output Files]]
   * [[Configuration File]]
 * [[Example]]
