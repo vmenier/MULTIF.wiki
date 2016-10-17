@@ -8,15 +8,15 @@ The differences with the 'full' installation are the following:
 
 ## Fluid-only installation steps
 
-1. Install the custom version of SU2, such as explained in the [[Installation]] page.
-2. Setup meshutils:
+ * Install the custom version of SU2, such as explained in the [[Installation]] page.
+ * Setup meshutils:
 ```
 $ cd ./multif
 $ rm -f *.so
 $ python setup_fluid_only.py build_ext --inplace
 ```
-3. Download the Gmsh executable from [http://gmsh.info/src/](http://gmsh.info/src/)) or build it from its source code.
-**NB:** Building the Gmsh libraries is not required.
+* Download the Gmsh executable from [http://gmsh.info/src/](http://gmsh.info/src/)) or build it from its source code.
+ **NB:** Building the Gmsh libraries is not required.
 
 ## Running the fluid-only version
 
