@@ -6,11 +6,11 @@ To be added here.
 
 To view the mesh open the nozzle.msh file in Gmsh. The thermal elements are the quad elements and the stress elements are the triangular elements.
 
-To view temperatures, mercurial, cmake, xp2exo, and associated dependencies need to be installed. xp2exo can be compiled and installed with the following steps:
+To view temperatures or stresses after an analysis, mercurial, cmake, xp2exo, and associated dependencies need to be installed. xp2exo can be compiled and installed with the following steps:
 1 Install exodusII libraries. On Ubuntu these can be obtained from your package manager. For example, use ``apt-get install libexodusii-dev``  
 2 Obtain xp2exo source code: ``hg clone https://bitbucket.org/frg/xp2exo``  
 3 Enter xp2exo source directory and run ``cmake .``  
-4 Run ``make``  
+4 Run ``make`` 
 
 Before temperatures can be extracted, the nozzle mesh must be converted to a top format. To do this, enter the analysis directory and run ``aeros -t nozzle.aeroh`` for the thermal mesh and ``aeros -t nozzle.aeros`` for the structural mesh.
 
