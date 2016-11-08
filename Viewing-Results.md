@@ -1,0 +1,19 @@
+# Fluid Results
+
+To be added here.
+
+# Thermal and Stress Results
+
+To view the mesh open the nozzle.msh file in Gmsh. The thermal elements are the quad elements and the stress elements are the triangular elements.
+
+To view temperatures, mercurial, cmake, xp2exo, and associated dependencies need to be installed. xp2exo can be compiled and installed with the following steps:
+1 Install exodusII libraries. On Ubuntu these can be obtained from your package manager. For example, use ``apt-get install libexodusii-dev``  
+2 Obtain xp2exo source code: ``hg clone https://bitbucket.org/frg/xp2exo``  
+3 Enter xp2exo source directory and run ``cmake .``  
+4 Run ``make``  
+
+Before temperatures can be extracted, the nozzle mesh must be converted to a top format. To do this, enter the analysis directory and run ``aeros -t nozzle.aeroh`` for the thermal mesh and ``aeros -t nozzle.aeros`` for the structural mesh.
+
+To convert the aeros results to an exo format that can be read by Paraview (or other plotting utilities), run ``xp2exo nozzle.aeroh.top nozzle.aeroh.exo TEMP`` and nozzle.aeroh.exo will be created with the temperatures included from the TEMP file. For stresses run ``xp2exo nozzle.aeros.top nozzle.aeros.exo STRESS MECHANICAL_STRESS DISP xxx`` where ``xxx`` denotes other result files that can be included in the nozzle.aeros.exo file.
+
+The nozzle.aeroh.exo and nozzle.aeros.exo files can now be opened in Paraview.
