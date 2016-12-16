@@ -93,7 +93,7 @@ MATERIAL1# = (MATERIAL-NAME, MATERIAL-TYPE)
 
 where ``MATERIAL_NAME`` is a descriptive string and ``MATERIAL_TYPE`` is either ``ISOTROPIC``, ``ANISOTROPIC_SHELL``, or ``FIXED_RATIO_PANEL``. Material properties are defined using the keyword ``MATERIAL#_MATERIAL-PROPERTY-NAME``. Some material properties require multiple values.
 
-### Isotropic materials
+### Isotropic Materials
 
 Isotropic materials have the same properties in all directions, therefore only one value need be provided for each material property. An example comprehensive definition of an isotropic material is:
 
@@ -108,7 +108,7 @@ MATERIAL1_PRINCIPLE_FAILURE_STRAIN= 0.0007
 MATERIAL1_MAX_SERVICE_TEMPERATURE= 973
 ```
 
-### Anisotropic-shell materials
+### Anisotropic-shell Materials
 
 Anisotropic-shell materials have different properties in different directions but also assume a very thin material. Some properties can take multiple values; if only one value is provided it will be duplicated for all directions in the material. An example comprehensive definition of an anisotropic-shell material is:
 
@@ -128,7 +128,7 @@ MATERIAL2_MAX_SERVICE_TEMPERATURE= 505
 
 Properties with two values assume the first is in the local tangential direction, and the second is in the local circumferential direction, i.e. (E1, E2). Thermal conductivity is provided three values, one for each axis in the local coordinate system (tangential, circumferential, radial, i.e. k1, k2, k3). Thermal expansion coefficient is provided three values, the first two correspond to normal components in the local coordinate system in the plane of the shell (alpha1, alpha2) and the last corresponds to the shear component in the plane of the shell (alpha12). Local failure strain is provided 5 components: (tensile failure strain in direction 1, compressive failure strain in direction 1, tensile failure strain in direction 2, compressive failure strain in direction 2, shear failure strain).
 
-### Fixed-ratio panel materials
+### Fixed-ratio Panel Materials
 
 A fixed-ratio panel material is a panel of predifined material layers where each layer has a fixed ratio of layer thickness to total panel thickness. The purpose of this material definition is to simplify the material definition for the baffles which are assumed to be constructed from a sandwich-style material. A fixed-ratio panel material is defined specifying the material names of each layer and the ratio of each layer to the total panel thickness. Since it is composed of multiple materials each with different stress failure criteria, a single stress failure criterion can be associated with it. For example:
 
@@ -141,6 +141,17 @@ MATERIAL4_YIELD_STRESS= 324e6
 
 Note that ``GR-BMI`` and ``TI-HC`` are names of materials previously defined. The sandwich construction of the panel is such that there is a 20% thick ``GR-BMI`` layer followed by a 60% thick ``TI-HC`` layer followed again by a 20% thick ``GR-BMI`` layer.
 
+### Stress Failure Criteria
+
+It is possible to specify different stress failure criteria for each material. Currently, only ``MATERIAL#_YIELD_STRESS`` is implemented which uses the von Mises failure criterion to determine material failure. ``MATERIAL#_LOCAL_FAILURE_STRAIN`` will soon be implemented which will use a maximum strain failure criterion based on the strains in the local material coordinate system. In addition ``MATERIAL#_PRINCIPLE_FAILURE_STRAIN`` will also soon be implemented which will use a maximum strain failure criterion based on the principle strains in the material.
+
 ## Heat Transfer Parameterization
+
+The only item required to be specified is the heat transfer coefficient from the external surface of the nozzle (not the external aircraft geometry) to the surrounding structure an ambient. It can be specified as:
+
+```
+HEAT_XFER_COEF_TO_ENV= 12.62
+```
+
 
 
