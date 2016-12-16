@@ -2,5 +2,6 @@
 * [[Installation]]
   * [[Fluid-only installation]]
 * [[Input-Output Files]]
-  * [[Configuration File]]
+* [[Configuration File]]
+  * [[Fidelity Level Definitions]]
 * [[Example]]
