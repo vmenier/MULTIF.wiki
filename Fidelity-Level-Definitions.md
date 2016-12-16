@@ -22,6 +22,8 @@ To define a quasi-1D fluid analysis of the nozzle, 2 fluid analysis parameters a
 
 To define a CFD analysis of the nozzle, 3 fluid analysis parameters are required: 1) the ``EULER`` or ``RANS`` keyword, followed by 2) the dimension (``2D`` or ``3D``), followed by 3) the mesh size (``COARSE``, ``MEDIUM``, or ``FINE``).
 
+In addition, the following keywords can be specified in the config file for CFD analyses. They apply to all model fidelities: ``SU2_RUN``, ``SU2_OUTPUT_FORMAT``, ``SU2_MAX_ITERATIONS``, ``SU2_CONVERGENCE_ORDER``.
+
 ## Analysis Types
 
 Four types of analysis can be specified: ``AEROTHERMOSTRUCTURAL``, ``AEROTHERMAL``, ``AEROSTRUCTURAL``, or ``AERO``. Aerothermostructural calculations are one-way coupled: first the fluid analysis is performed, then a thermal analysis, and then a structural analysis. The exception is the quasi-1D fluid analysis which implements a 1-D conjugate heat transfer analysis.
