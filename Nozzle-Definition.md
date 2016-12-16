@@ -1,4 +1,4 @@
-A large number of parameters is required to fully define the nozzle including geometries and materials of each component. Each parameter must be specified in the config file although its value may be overwritten if it is specified as a design variable.
+A large number of parameters is required to fully define the nozzle including geometries and materials of each component. Each parameter must be specified in the config file although its value will be overwritten if it is specified as a design variable.
 
 ## Inner Wall Parameterization
 
