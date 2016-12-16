@@ -14,7 +14,7 @@ In the above case, there are 18 coefficients. It is important that the first two
 
 ## Wall Layer Parameterizations
 
-Wall layers are defined in order starting with ``LAYER1``, then ``LAYER2`` and so on, from innermost to outermost. Each layer definition follows this format:
+Wall layers are defined in order by number starting with ``LAYER1``, then ``LAYER2`` and so on, from innermost to outermost. Each layer definition follows this format:
 
 ```
 LAYER1= (LAYER_NAME, LAYER_GEOMETRIC_PARAMETERIZATION, LAYER_MATERIAL_NAME)
@@ -34,13 +34,13 @@ where it is given the name ``THERMAL_LAYER``, defined with a piecewise-linear ge
 
 ### Piecewise Linear Geometry Definitions
 
-A piecewise-linear geometry must have the locations of its breaks and the value at those breaks defined. The keyword ``LAYER#_THICKNESS_LOCATIONS`` is used to define a vector of normalized break locations and the keyword ``LAYER#_THICKNESS_VALUES`` is used to define a vector of values at each break location, as seen above.
+A piecewise-linear geometry must have the locations of its breaks and the value at those breaks defined. The keyword ``LAYER#_THICKNESS_LOCATIONS`` is used to define a vector of normalized break locations (normalized by nozzle length) and the keyword ``LAYER#_THICKNESS_VALUES`` is used to define a vector of values at each break location, as seen above.
 
 The ``LAYER#_DV`` keyword is used to specify which break locations and values are design variables. The first half of the entries in the ``LAYER#_DV`` vector correspond to the break locations and the second half correspond to the break values. See the design variable page for more information.
 
 ### Constant Geometry Definitions
 
-A constant thickness layer is defined using the ``CONSTANT`` layer geometric parameterization keyword. An addition keyword, ``LAYER#_THICKNESS`` is required to define the thickness of the layer, for example:
+A constant thickness layer is defined using the ``CONSTANT`` layer geometric parameterization keyword. An additional keyword, ``LAYER#_THICKNESS`` is required to define the thickness of the layer, for example:
 
 ```
 % Air gap between thermal and load layers
@@ -50,7 +50,32 @@ LAYER2_THICKNESS = 0.005
 
 ## Baffle Parameterization
 
+The baffles (vertical structural panels perpendicular to the nozzle axis) are defined by specifying the number and material used with the ``BAFFLE`` keyword, along with definitions of normalized x-coordinate location, thickness and height. By default, currently baffle heights are resized to mate with the external aircraft geometry which is hard-coded in MULTI-F, so the provided height values are ignored. An example baffle specification is below:
+
+```
+BAFFLES= (6,PANEL)
+BAFFLES_LOCATION= (0, 0.2, 0.4, 0.6, 0.8, 1)
+BAFFLES_THICKNESS= (0.01, 0.01, 0.01, 0.01, 0.01, 0.01)
+BAFFLES_HEIGHT= (0.2, 0.2, 0.2, 0.2, 0.2, 0.2) 
+BAFFLES_DV= (0, 1, 2, 3, 4, 0, 5, 6, 7, 8, 9, 10, 0, 0, 0, 0, 0, 0)
+```
+
+where 6 baffles are defined using the ``PANEL`` material. The ``BAFFLES_DV`` keyword is used to specify which baffle locations, thicknesses, and heights are design variables, in that order. See the design variables page for more information.
+
 ## Stringer Parameterization
+
+The stringers (long thin members running the length of the nozzle) are defined by specifying the number and material used with the ``STRINGERS`` keyword. Currently a piecewise-linear geometry is assumed for both the stringer thickness (circumferential direction) and height (radial direction). The stringer thickness and height geometry definitions share the same non-dimensional break locations which are specified in the ``STRINGERS_BREAK_LOCATIONS`` keyword. Height and thicknesses are defined in the vectors provided with the ``STRINGERS_HEIGHT_VALUES`` and ``STRINGERS_THICKNESS_VALUES`` keywords. A ``STRINGERS_DV`` keywords can be provided to specify which break locations, height values, and thickness values are design variables, in that order. See the design variables page for more information. 
+
+It is common to specify that the stringers height coincides with the baffle height. In this case the ``BAFFLES_LOCATION`` string can be provided instead of a vector for the ``STRINGERS_BREAK_LOCATIONS`` keyword and the ``BAFFLES_HEIGHT`` string can be provided instead of a vector for the ``STRINGERS_HEIGHT_VALUES`` keyword. In this case, ``STRINGERS_DV`` should not be specified.
+
+An example stringer parameterization is:
+
+```
+STRINGERS= (4,GR-BMI)
+STRINGERS_BREAK_LOCATIONS= BAFFLES_LOCATION
+STRINGERS_HEIGHT_VALUES= BAFFLES_HEIGHT
+STRINGERS_THICKNESS_VALUES= (0.01, 0.01, 0.01, 0.01, 0.01, 0.01)
+```
 
 ## Material Parameterizations
 
