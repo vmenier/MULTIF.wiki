@@ -26,9 +26,9 @@ To define a quasi-1D fluid analysis of the nozzle, 2 fluid analysis parameters a
 
 To define a CFD analysis of the nozzle, 3 fluid analysis parameters are required: 1) the ``EULER`` or ``RANS`` keyword, followed by 2) the dimension (``2D`` or ``3D``), followed by 3) the mesh size (``COARSE``, ``MEDIUM``, or ``FINE``).
 
-Four types of analysis can be specified: ``AEROTHERMOSTRUCTURAL``, ``AEROTHERMAL``, ``AEROSTRUCTURAL``, or ``AERO``. Aerothermostructural calculations are one-way coupled: first the fluid analysis is performed, then a thermal analysis, and then a structural analysis. The exception is the quasi-1D fluid analysis which implements a 1-D conjugate heat transfer.
+Four types of analysis can be specified: ``AEROTHERMOSTRUCTURAL``, ``AEROTHERMAL``, ``AEROSTRUCTURAL``, or ``AERO``. Aerothermostructural calculations are one-way coupled: first the fluid analysis is performed, then a thermal analysis, and then a structural analysis. The exception is the quasi-1D fluid analysis which implements a 1-D conjugate heat transfer analysis.
 
-If a thermal or structural analysis is specified, two additional thermostructural analysis parameters can be specified. The first is the ``LINEAR`` or ``NONLINEAR`` keyword to denote linear or nonlinear structural analysis. The second is a float between 0 and 1 which specifies the fidelity of the thermostructural analysis (0 is low and 1 is high). A value of 0.5 corresponds to the baseline thermostructural analysis meshing parameters.
+If a thermal or structural analysis is specified, two additional thermostructural analysis parameters can be specified. The first is the ``LINEAR`` or ``NONLINEAR`` keyword to denote linear or nonlinear structural analysis. The second is a float between 0 and 1 which specifies the fidelity of the thermostructural analysis (0 is low and 1 is high). A value of 0.5 corresponds to the baseline thermostructural analysis meshing parameters. If no thermostructural analysis parameters are specified, a linear analysis with fidelity level 0.5 is used.
 
 For example, the following fidelity levels can be defined:
 
@@ -38,7 +38,7 @@ DEF_model1=(NONIDEALNOZZLE, 1e-10, AEROTHERMOSTRUCTURAL, LINEAR, 0.5)
 
 DEF_model2=(EULER, 2D, MEDIUM, AEROTHERMOSTRUCTURAL, LINEAR, 0.75)
 
-DEF_model3=(RANS, 2D, COARSE, AEROTHERMOSTRUCTURAL, NONLINEAR, 1)
+DEF_model3=(RANS, 2D, FINE, AEROTHERMOSTRUCTURAL, NONLINEAR, 1)
 ```
 # Simulation parameters
 
