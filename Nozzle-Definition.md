@@ -14,7 +14,7 @@ In the above case, there are 18 coefficients. It is important that the first two
 
 ## Wall Layer Parameterizations
 
-Wall layers are defined in order starting with ``LAYER1``, then ```LAYER2`` and so on, from innermost to outermost. Each layer definition follows this format:
+Wall layers are defined in order starting with ``LAYER1``, then ``LAYER2`` and so on, from innermost to outermost. Each layer definition follows this format:
 
 ```
 LAYER1= (LAYER_NAME, LAYER_GEOMETRIC_PARAMETERIZATION, LAYER_MATERIAL_NAME)
@@ -49,5 +49,11 @@ LAYER2_THICKNESS = 0.005
 ```
 
 ## Baffle Parameterization
+
+## Stringer Parameterization
+
+## Material Parameterizations
+
+## Heat Transfer Parameterization
 
 
