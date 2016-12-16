@@ -8,4 +8,5 @@
   * [[Nozzle Definition]]
   * [[Design Variables]]
   * [[Output Responses]]
+* [[Viewing Results]]
 * [[Example]]
