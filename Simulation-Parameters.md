@@ -1,11 +1,12 @@
 # Simulation parameters
 
-The user can choose the mission that is to be run : 
+The default mission is mission 0 which corresponds to the max-climb-rate condition at 40,000 ft altitude. The Mach number is 0.511, inlet stagnation temperature is 955.0 K, and inlet stagnation pressure is 97,585 Pa. The mission is specified as:
+
 ```
 MISSION= 0
 ```
 
-The following missions are available:
+Other missions are also available:
 
 * Mission 1 : static sea-level thrust case
 * Mission 2 : intermediate case
