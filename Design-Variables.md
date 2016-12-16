@@ -1,5 +1,3 @@
-# Definition of design variables
-
 Design variables are defined using the ``DV_LIST`` option, e.g. : 
 
 ```
