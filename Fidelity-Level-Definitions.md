@@ -1,5 +1,3 @@
-# Definition of Fidelity Levels
-
 A hierarchy of fidelity levels can be defined with the following option:
 
 ```
