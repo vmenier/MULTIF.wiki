@@ -1,4 +1,4 @@
-The list of desired output responses is specified using the keyword ``OUTPUT_FUNCTIONS``. The responses for each function are written in the file specifed by ``OUTPUT_NAME``. 
+The list of desired output responses is specified using the keyword ``OUTPUT_FUNCTIONS``. The responses for each function are written in the file specifed by ``OUTPUT_NAME``. The order of desired output responses in the vector associated with ``OUTPUT_FUNCTIONS`` determines the order of the values written to the output file.
 
 ### Scalar Responses
 
@@ -31,6 +31,8 @@ Non-dimensional stress failure criteria and temperature ratios for all nozzle co
 * ``KS_TEMP_RATIO`` - the KS-function of the ratio of temperature field to max service temperature for each component
 * ``PN_TEMP_RATIO`` - the modified P-norm function of the ratio of temperature field to max service temperature for each component
 
+_Note:_ The failure criterion for each component is determined by the type of material failure property specified in the config file for that component's material. See the Nozzle Definition page for more information.
+
 ### Individual Component Output Specification
 
 Finally, all of the above field values can be individually specified for each component by prepending the name of the component. For example ``LOAD_LAYER_INSIDE_PN_TEMP_RATIO`` will return the modified P-norm of the temperature field ratio to max service temperature for the ``LOAD_LAYER_INSIDE`` wall layer.
@@ -44,4 +46,3 @@ The Kresseilmeier-Steinhauser function uses a hard-coded parameter value p = 50.
 * Mass and thrust are the important scalar responses for the nozzle problem, in addition to stresses and temperatures.
 * Use the non-dimensional stress failure criteria and temperature ratios instead of dimensional stresses and temperatures in calculations. Values above 1 correspond to failure.
 * The modified P-norm is recommended over the KS-function since it is not as conservative and becomes stricter as it approaches a value of 1 which corresponds to either structural or thermal failure in our case.
-* 
