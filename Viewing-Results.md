@@ -1,6 +1,6 @@
 # Fluid Results
 
-To be added here.
+Quasi-1D nozzle fluid flow results must be visualized by extracting.......
 
 # Thermal and Stress Results
 
