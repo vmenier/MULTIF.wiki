@@ -1,10 +1,12 @@
-# Options
+The explanation of the configuration file provided here currently corresponds to the develop branch, although the master branch will be similar.
+
+# Units
 
 All numerical values should be input and are provided in SI units.
 
-## Definition of fidelity levels
+# Definition of fidelity levels
 
-A hierarchy of fidelity levels can be defined using the configuration using the following option:
+A hierarchy of fidelity levels can be defined with the following option:
 
 ```
 FIDELITY_LEVELS_TAGS= (model1,model2,model3)
@@ -12,29 +14,33 @@ FIDELITY_LEVELS_TAGS= (model1,model2,model3)
 
 where ``model1``, ``model2`` etc. can be any keywords chosen by the user, and are identifiers for the fidelity levels ordered from the lowest to the highest.
 
-Then, one must define each one of these fidelity levels using the following keyword, one for each fidelity tag:
+To define each fidelity level, use the following keyword, one for each fidelity tag:
 
 ```
-DEF_{TAG} = {Parameters}
+DEF_{TAG} = {Fluid Analysis Parameters, Analysis Type, Thermostructural Analysis Parameters}
 ```
 
-where ``{TAG}`` is the fidelity identifier (e.g. ``model1``), and the number of parameters depends on the type of computation that is asked for.
+where ``{TAG}`` is the fidelity identifier (e.g. ``model1``), and the number of parameters depends on the type of computation that is asked for. The fluid analysis parameters and analysis type are required parameters, but the thermostructural analysis parameters are optional.
 
-More precisely, the first parameter can be either ``NONIDEALNOZZLE``, in which case a quasi-1D analysis of the nozzle flow is performed, or  ``EULER`` or ``RANS``, in which case a CFD flow solution is computed.
+To define a quasi-1D fluid analysis of the nozzle, 2 fluid analysis parameters are required: 1) the ``NONIDEALNOZZLE`` keyword, followed by 2) the error tolerance for the conjugate heat transfer calculation.
 
-* If ``NONIDEALNOZZLE`` is given, only one additional parameter is required: the value of the conjugate heat transfer convergence tolerance for the analysis.
-* If ``EULER`` or ``RANS`` is given, two additional parameters: the dimension (2D or 3D) and the mesh size (COARSE, MEDIUM, or FINE).
+To define a CFD analysis of the nozzle, 3 fluid analysis parameters are required: 1) the ``EULER`` or ``RANS`` keyword, followed by 2) the dimension (``2D`` or ``3D``), followed by 3) the mesh size (``COARSE``, ``MEDIUM``, or ``FINE``).
+
+Four types of analysis can be specified: ``AEROTHERMOSTRUCTURAL``, ``AEROTHERMAL``, ``AEROSTRUCTURAL``, or ``AERO``. Aerothermostructural calculations are one-way coupled: first the fluid analysis is performed, then a thermal analysis, and then a structural analysis. The exception is the quasi-1D fluid analysis which implements a 1-D conjugate heat transfer.
+
+If a thermal or structural analysis is specified, two additional thermostructural analysis parameters can be specified. The first is the ``LINEAR`` or ``NONLINEAR`` keyword to denote linear or nonlinear structural analysis. The second is a float between 0 and 1 which specifies the fidelity of the thermostructural analysis (0 is low and 1 is high). A value of 0.5 corresponds to the baseline thermostructural analysis meshing parameters.
+
+For example, the following fidelity levels can be defined:
 
 Example:
 ```
-DEF_model1=(NONIDEALNOZZLE,1e-10)
+DEF_model1=(NONIDEALNOZZLE, 1e-10, AEROTHERMOSTRUCTURAL, LINEAR, 0.5)
 
-DEF_model2=(EULER,2D,MEDIUM)
+DEF_model2=(EULER, 2D, MEDIUM, AEROTHERMOSTRUCTURAL, LINEAR, 0.75)
 
-DEF_model3=(RANS,2D,COARSE)
+DEF_model3=(RANS, 2D, COARSE, AEROTHERMOSTRUCTURAL, NONLINEAR, 1)
 ```
-
-## Simulation parameters
+# Simulation parameters
 
 The user can choose the mission that is to be run : 
 ```
