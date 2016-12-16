@@ -2,6 +2,7 @@
 * [[Installation]]
   * [[Fluid-only installation]]
   * [[Verifying the Installation]]
+* [[Quickstart]]
 * [[Configuration File]]
   * [[Fidelity Level Definitions]]
   * [[Simulation Parameters]]
