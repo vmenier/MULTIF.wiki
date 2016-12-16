@@ -17,7 +17,7 @@ In the above case, there are 18 coefficients. It is important that the first two
 Wall layers are defined in order by number starting with ``LAYER1``, then ``LAYER2`` and so on, from innermost to outermost. Each layer definition follows this format:
 
 ```
-LAYER1= (LAYER_NAME, LAYER_GEOMETRIC_PARAMETERIZATION, LAYER_MATERIAL_NAME)
+LAYER#= (LAYER-NAME, LAYER-GEOMETRIC-PARAMETERIZATION, LAYER-MATERIAL-NAME)
 ```
 
 For example, the inner thermal layer of the nozzle can be defined as:
@@ -64,11 +64,17 @@ where 6 baffles are defined using the ``PANEL`` material. The ``BAFFLES_DV`` key
 
 ## Stringer Parameterization
 
-The stringers (long thin members running the length of the nozzle) are defined by specifying the number and material used with the ``STRINGERS`` keyword. Currently a piecewise-linear geometry is assumed for both the stringer thickness (circumferential direction) and height (radial direction). The stringer thickness and height geometry definitions share the same non-dimensional break locations which are specified in the ``STRINGERS_BREAK_LOCATIONS`` keyword. Height and thicknesses are defined in the vectors provided with the ``STRINGERS_HEIGHT_VALUES`` and ``STRINGERS_THICKNESS_VALUES`` keywords. A ``STRINGERS_DV`` keywords can be provided to specify which break locations, height values, and thickness values are design variables, in that order. See the design variables page for more information. 
+The stringers (long thin members running the length of the nozzle) are defined by specifying the number (assumed to be spaced by equal angle) and material used with the ``STRINGERS`` keyword. Currently a piecewise-linear geometry is assumed for both the stringer thickness (circumferential direction) and height (radial direction). The stringer thickness and height geometry definitions share the same non-dimensional break locations which are specified in the ``STRINGERS_BREAK_LOCATIONS`` keyword. Height and thicknesses are defined in the vectors provided with the ``STRINGERS_HEIGHT_VALUES`` and ``STRINGERS_THICKNESS_VALUES`` keywords. A ``STRINGERS_DV`` keywords can be provided to specify which break locations, height values, and thickness values are design variables, in that order. See the design variables page for more information. An example stringer parameterization is:
 
-It is common to specify that the stringers height coincides with the baffle height. In this case the ``BAFFLES_LOCATION`` string can be provided instead of a vector for the ``STRINGERS_BREAK_LOCATIONS`` keyword and the ``BAFFLES_HEIGHT`` string can be provided instead of a vector for the ``STRINGERS_HEIGHT_VALUES`` keyword. In this case, ``STRINGERS_DV`` should not be specified.
+```
+STRINGERS= (4,GR-BMI)
+STRINGERS_BREAK_LOCATIONS= (0, 0.2, 0.4, 0.6, 0.8, 1)
+STRINGERS_HEIGHT_VALUES= (0.01, 0.01, 0.01, 0.01, 0.01, 0.01)
+STRINGERS_THICKNESS_VALUES= (0.01, 0.01, 0.01, 0.01, 0.01, 0.01)
+STRINGERS_DV= (0, 1, 2, 3, 4, 0, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16)
+```
 
-An example stringer parameterization is:
+It is common to specify that the stringers height coincides with the baffle height. In this case the ``BAFFLES_LOCATION`` string can be provided instead of a vector for the ``STRINGERS_BREAK_LOCATIONS`` keyword and the ``BAFFLES_HEIGHT`` string can be provided instead of a vector for the ``STRINGERS_HEIGHT_VALUES`` keyword. In this case, ``STRINGERS_DV`` should not be specified. For example:
 
 ```
 STRINGERS= (4,GR-BMI)
@@ -78,6 +84,62 @@ STRINGERS_THICKNESS_VALUES= (0.01, 0.01, 0.01, 0.01, 0.01, 0.01)
 ```
 
 ## Material Parameterizations
+
+Materials are defined in order by number starting with ``MATERIAL``, then ``MATERIAL2`` and so on in no particular order. They are associated with different components using their defined name. Each material definition follows this format:
+
+```
+MATERIAL1# = (MATERIAL-NAME, MATERIAL-TYPE)
+```
+
+where ``MATERIAL_NAME`` is a descriptive string and ``MATERIAL_TYPE`` is either ``ISOTROPIC``, ``ANISOTROPIC_SHELL``, or ``FIXED_RATIO_PANEL``. Material properties are defined using the keyword ``MATERIAL#_MATERIAL-PROPERTY-NAME``. Some material properties require multiple values.
+
+### Isotropic materials
+
+Isotropic materials have the same properties in all directions, therefore only one value need be provided for each material property. An example comprehensive definition of an isotropic material is:
+
+```
+MATERIAL1= (CMC, ISOTROPIC)
+MATERIAL1_DENSITY= 2410
+MATERIAL1_ELASTIC_MODULUS= 67.1e9
+MATERIAL1_POISSON_RATIO= 0.33
+MATERIAL1_THERMAL_CONDUCTIVITY= 1.41
+MATERIAL1_THERMAL_EXPANSION_COEF= 0.24e-6
+MATERIAL1_PRINCIPLE_FAILURE_STRAIN= 0.0007
+MATERIAL1_MAX_SERVICE_TEMPERATURE= 973
+```
+
+### Anisotropic-shell materials
+
+Anisotropic-shell materials have different properties in different directions but also assume a very thin material. Some properties can take multiple values; if only one value is provided it will be duplicated for all directions in the material. An example comprehensive definition of an anisotropic-shell material is:
+
+```
+MATERIAL2= (GR-BMI, ANISOTROPIC_SHELL)
+MATERIAL2_DENSITY= 1568
+MATERIAL2_ELASTIC_MODULUS= (60e9, 60e9)
+MATERIAL2_SHEAR_MODULUS= 23.31e9
+MATERIAL2_POISSON_RATIO= 0.344
+MATERIAL2_MUTUAL_INFLUENCE_COEFS= (0.0, 0.0)
+MATERIAL2_THERMAL_CONDUCTIVITY= (3.377, 3.377, 3.414)
+MATERIAL2_THERMAL_EXPANSION_COEF= (1.2e-6, 1.2e-6, 0.0)
+MATERIAL2_LOCAL_FAILURE_STRAIN= (0.0075, -0.0052, 0.0075, -0.0052, 0.0017)
+%MATERIAL2_YIELD_STRESS= 324e6
+MATERIAL2_MAX_SERVICE_TEMPERATURE= 505
+```
+
+Properties with two values assume the first is in the local tangential direction, and the second is in the local circumferential direction, i.e. (E1, E2). Thermal conductivity is provided three values, one for each axis in the local coordinate system (tangential, circumferential, radial, i.e. k1, k2, k3). Thermal expansion coefficient is provided three values, the first two correspond to normal components in the local coordinate system in the plane of the shell (alpha1, alpha2) and the last corresponds to the shear component in the plane of the shell (alpha12). Local failure strain is provided 5 components: (tensile failure strain in direction 1, compressive failure strain in direction 1, tensile failure strain in direction 2, compressive failure strain in direction 2, shear failure strain).
+
+### Fixed-ratio panel materials
+
+A fixed-ratio panel material is a panel of predifined material layers where each layer has a fixed ratio of layer thickness to total panel thickness. The purpose of this material definition is to simplify the material definition for the baffles which are assumed to be constructed from a sandwich-style material. A fixed-ratio panel material is defined specifying the material names of each layer and the ratio of each layer to the total panel thickness. Since it is composed of multiple materials each with different stress failure criteria, a single stress failure criterion can be associated with it. For example:
+
+```
+MATERIAL4= (PANEL, FIXED_RATIO_PANEL)
+MATERIAL4_LAYERS= (GR-BMI, TI-HC, GR-BMI)
+MATERIAL4_THICKNESS_RATIOS= (0.2, 0.6, 0.2)
+MATERIAL4_YIELD_STRESS= 324e6
+```
+
+Note that ``GR-BMI`` and ``TI-HC`` are names of materials previously defined. The sandwich construction of the panel is such that there is a 20% thick ``GR-BMI`` layer followed by a 60% thick ``TI-HC`` layer followed again by a 20% thick ``GR-BMI`` layer.
 
 ## Heat Transfer Parameterization
 
