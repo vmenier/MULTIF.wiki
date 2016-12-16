@@ -1,5 +1,3 @@
-# Output Responses
-
 The list of desired output responses is specified using the keyword ``OUTPUT_FUNCTIONS``. The responses for each function are written in the file specifed by ``OUTPUT_NAME``. The following functions responses can be estimated:
 
 * ``VOLUME`` - the physical volume of the nozzle material, including both layers
