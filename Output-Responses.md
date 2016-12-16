@@ -1,4 +1,4 @@
-The list of desired output responses is specified using the keyword ``OUTPUT_FUNCTIONS``. The responses for each function are written in the file specifed by ``OUTPUT_NAME``. The order of desired output responses in the vector associated with ``OUTPUT_FUNCTIONS`` determines the order of the values written to the output file.
+The list of desired output responses is specified using the keyword ``OUTPUT_FUNCTIONS``. The responses for each function are written in the file specifed by ``OUTPUT_NAME``. The order of desired output responses in the vector associated with ``OUTPUT_FUNCTIONS`` determines the order of the values written to the output file. The format of the output file is specified by ``OUTPUT_FORMAT`` and can be ``PLAIN`` or ``DAKOTA``.
 
 ### Scalar Responses
 
