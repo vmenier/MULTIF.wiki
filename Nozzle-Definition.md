@@ -34,13 +34,13 @@ where it is given the name ``THERMAL_LAYER``, defined with a piecewise-linear ge
 
 ### Piecewise Linear Geometry Definitions
 
-A piecewise-linear geometry must have the locations of its breaks and the value at those breaks defined. The keyword ``LAYERNAME_THICKNESS_LOCATIONS`` is used to define a vector of normalized break locations and the keyword ``LAYERNAME_THICKNESS_VALUES`` is used to define a vector of values at each break location, as seen above.
+A piecewise-linear geometry must have the locations of its breaks and the value at those breaks defined. The keyword ``LAYER#_THICKNESS_LOCATIONS`` is used to define a vector of normalized break locations and the keyword ``LAYER#_THICKNESS_VALUES`` is used to define a vector of values at each break location, as seen above.
 
-The ``LAYERNAME_DV`` keyword is used to specify which break locations and values are design variables. The first half of the entries in the ``LAYERNAME_DV`` vector correspond to the break locations and the second half correspond to the break values. See the design variable page for more information.
+The ``LAYER#_DV`` keyword is used to specify which break locations and values are design variables. The first half of the entries in the ``LAYER#_DV`` vector correspond to the break locations and the second half correspond to the break values. See the design variable page for more information.
 
 ### Constant Geometry Definitions
 
-A constant thickness layer is defined using the ``CONSTANT`` layer geometric parameterization keyword. An addition keyword, ``LAYERNAME_THICKNESS`` is required to define the thickness of the layer, for example:
+A constant thickness layer is defined using the ``CONSTANT`` layer geometric parameterization keyword. An addition keyword, ``LAYER#_THICKNESS`` is required to define the thickness of the layer, for example:
 
 ```
 % Air gap between thermal and load layers
