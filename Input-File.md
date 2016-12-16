@@ -1,0 +1,3 @@
+This file is the interface between the nozzle model and the optimizer. It provides the list of input design variable values, which must be consistent with those defined in the config file in the ``DV_LIST`` keyword. The input file can also be a Dakota file (params.in), in which case it also specifies whether to compute gradients.  
+
+Note: If no input file is specified, then MULTI-F will run using the parameters specified in the config file. If a parameter has not been specified in the config file, then a baseline value is assumed by MULTI-F.  
