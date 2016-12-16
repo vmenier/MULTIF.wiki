@@ -1,6 +1,8 @@
 # Fluid Results
 
-Quasi-1D nozzle fluid flow results must be visualized by extracting.......
+Quasi-1D nozzle fluid flow results can be visualized by modifying the MULTI-F source code slightly to output the desired quantities of interest (pressure, temperature, Mach, etc.) from the ``Run()`` function in ``multif.LOWF.runlowf.py``. 
+
+Euler and RANS CFD results can be visualized by opening the appropriate flow file in Paraview, Tecplot, or other plotting utility. The output format for the CFD solution can be specified in the config file using the ``SU2_OUTPUT_FORMAT`` keyword. Valid options are ``TECPLOT`` and ``PARAVIEW``. The volume flow solution is written to the files **flow.dat** or **flow.vtk**. The flow solution along the surface of the geometry is written to **surface_flow.dat** or **surface_flow.vtk**. The **history.csv** and/or **history.dat** files contain the convergence information.
 
 # Thermal and Stress Results
 
