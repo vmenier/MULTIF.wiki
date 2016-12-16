@@ -28,7 +28,7 @@ For example, the wall parameterization requires a ``WALL_COEFS`` vector and asso
 
 ```
 WALL_COEFS= (0.0000, 0.0000, 0.1500, 0.1700, 0.1900, 0.2124, 0.2269, 0.2734, 0.3218, 0.3218, 0.3230, 0.3343, 0.3474, 0.4392, 0.4828, 0.5673, 0.6700, 0.6700, 0.3255, 0.3255, 0.3255, 0.3255, 0.3255, 0.3238, 0.2981, 0.2817, 0.2787, 0.2787, 0.2787, 0.2797, 0.2807, 0.2936, 0.2978, 0.3049, 0.3048, 0.3048)
-WALL_COEFS_DV= (0, 0, 0, 0, 0, 1, 2, 3, 4, 4, 5, 6, 7, 8, 9, 10, 11, 11, 0, 0, 0, 0, 0, 12, 13, 14, 15, 15, 15, 16, 17, 18, 19, 20, 21, 21)
+WALL_DV= (0, 0, 0, 0, 0, 1, 2, 3, 4, 4, 5, 6, 7, 8, 9, 10, 11, 11, 0, 0, 0, 0, 0, 12, 13, 14, 15, 15, 15, 16, 17, 18, 19, 20, 21, 21)
 ```
 
 In the example above, there are 18 B-spline coefficients listed in the ``WALL_COEFS`` vector x-coordinates first, then r-coordinates, for a vector of length 36. The length of ``WALL_COEFS_DV`` is also 36. Looking at ``WALL_COEFS_DV``, it can be seen the first 5 B-spline coefficient x-coordinates are not design variables and that the 6th coefficient x-coordinate corresponds to design variable 1. The 9th and 10th B-spline coefficient x-coordinates are both controlled by design variable 4. Again the 17th and 18th B-spline coefficient x-coordinates are controlled by design variable 11, and so on.
