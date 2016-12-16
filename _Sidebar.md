@@ -5,4 +5,5 @@
 * [[Configuration File]]
   * [[Fidelity Level Definitions]]
   * [[Simulation Parameters]]
+  * [[Design Variables]]
 * [[Example]]
