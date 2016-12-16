@@ -2,7 +2,7 @@ The configuration file (config file) is used to define the fidelity levels, as w
 
 The explanation of the configuration file provided here currently corresponds to the develop branch, although the master branch will be similar.
 
-# Units
+## Units
 
 All numerical values should be input and are provided in SI units.
 
