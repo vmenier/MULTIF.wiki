@@ -25,4 +25,4 @@ To run a deterministic low-fidelity optimization (the same one described in the 
 7. Open a command prompt and cd to your local directory.
 8. Call ``python genDakotaInput.py`` to generate the Dakota input file. A message will be printed telling you the linear constraints are feasible at the starting location.
 9. Open the generated Dakota input file ``det-opt.in`` and inspect it to ensure that it is correct for your computer (i.e. number of cores for parallel calculations is right, etc.). If not, alter the ``genDakotaInput.py`` file and repeat from step 8. Close the file.
-10. Call ``dakota -i det-opt.in -o det-opt.out`` to start the optimization.
+10. Call ``dakota -i det-opt.in -o det-opt.out`` from your local directory to start the optimization.
