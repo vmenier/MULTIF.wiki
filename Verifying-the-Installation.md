@@ -1,4 +1,4 @@
-The code installation can be verified by running an analysis which uses a the ``general.cfg`` config file found in the examples subdirectory of MULTI-F.
+The code installation can be verified by running an analysis which uses the ``general.cfg`` config file found in the examples subdirectory of MULTI-F.
 
 ## Verifying low-fidelity code
 
