@@ -12,4 +12,3 @@
 * [[Input File]]
 * [[Output File]]
 * [[Viewing Results]]
-* [[Example]]
