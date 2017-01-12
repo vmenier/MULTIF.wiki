@@ -9,59 +9,59 @@ When calling ``python runModel.py -f general.cfg -l 0``, the following output sh
 Item                      | Component            | Value               
 -----------------------------------------------------------------
 mass                      |                      | 159.3994106907966000
-thrust                    |                      | 21599.3157149523685803
-max total stress          | THERMAL_LAYER        | 23058696.0000000000000000
+thrust                    |                      | 21598.6124717058919487
+max total stress          | THERMAL_LAYER        | 23058786.0000000000000000
 max total stress          | AIR_GAP              | -1.0000000000000000 
-max total stress          | LOAD_LAYER_INSIDE    | 33710829.0000000000000000
-max total stress          | LOAD_LAYER_MIDDLE    | 8843450.6999999992549419
-max total stress          | LOAD_LAYER_OUTSIDE   | 28593480.0000000000000000
-max total stress          | STRINGERS            | 17957913.0000000000000000
-max total stress          | BAFFLE1              | 7159314.5000000000000000
-max total stress          | BAFFLE2              | 7787314.4000000003725290
-max total stress          | BAFFLE3              | 8520868.8000000007450581
-max total stress          | BAFFLE4              | 6170135.2000000001862645
-max total stress          | BAFFLE5              | 6215142.0000000000000000
-max total stress          | BAFFLE6              | 5603381.2000000001862645
-ks total stress           | THERMAL_LAYER        | 23321661.8608761876821518
+max total stress          | LOAD_LAYER_INSIDE    | 33591887.0000000000000000
+max total stress          | LOAD_LAYER_MIDDLE    | 8848390.4000000003725290
+max total stress          | LOAD_LAYER_OUTSIDE   | 28570449.0000000000000000
+max total stress          | STRINGERS            | 17941167.0000000000000000
+max total stress          | BAFFLE1              | 7153658.7000000001862645
+max total stress          | BAFFLE2              | 7775627.7999999998137355
+max total stress          | BAFFLE3              | 8517456.8000000007450581
+max total stress          | BAFFLE4              | 6167415.5000000000000000
+max total stress          | BAFFLE5              | 6215041.5000000000000000
+max total stress          | BAFFLE6              | 5603724.2000000001862645
+ks total stress           | THERMAL_LAYER        | 23321736.7752074673771858
 ks total stress           | AIR_GAP              | -1.0000000000000000 
-ks total stress           | LOAD_LAYER_INSIDE    | 34166220.9620051980018616
+ks total stress           | LOAD_LAYER_INSIDE    | 34046813.0410523712635040
 ks total stress           | LOAD_LAYER_MIDDLE    | inf                 
-ks total stress           | LOAD_LAYER_OUTSIDE   | 30142798.8880262970924377
-ks total stress           | STRINGERS            | 18124141.6529013216495514
-ks total stress           | BAFFLE1              | 7159314.7018153760582209
-ks total stress           | BAFFLE2              | 7787319.9006798155605793
-ks total stress           | BAFFLE3              | 8581076.2402709852904081
-ks total stress           | BAFFLE4              | 6216374.4467423958703876
-ks total stress           | BAFFLE5              | 6243744.9724182365462184
-ks total stress           | BAFFLE6              | 5603384.5187027240172029
-pn total stress           | THERMAL_LAYER        | 14747322.5716532953083515
+ks total stress           | LOAD_LAYER_OUTSIDE   | 30118010.4692072011530399
+ks total stress           | STRINGERS            | 18107300.5842150710523129
+ks total stress           | BAFFLE1              | 7153658.9035818791016936
+ks total stress           | BAFFLE2              | 7775633.2241816632449627
+ks total stress           | BAFFLE3              | 8577510.8631302472203970
+ks total stress           | BAFFLE4              | 6213662.9966567093506455
+ks total stress           | BAFFLE5              | 6243529.1362749310210347
+ks total stress           | BAFFLE6              | 5603727.4675157237797976
+pn total stress           | THERMAL_LAYER        | 14747343.4058819059282541
 pn total stress           | AIR_GAP              | -1.0000000000000000 
-pn total stress           | LOAD_LAYER_INSIDE    | 22648227.4535784274339676
-pn total stress           | LOAD_LAYER_MIDDLE    | 4654213.2213632799685001
-pn total stress           | LOAD_LAYER_OUTSIDE   | 22391299.7066276855766773
-pn total stress           | STRINGERS            | 11851019.6796628311276436
-pn total stress           | BAFFLE1              | 4540296.8382000373676419
-pn total stress           | BAFFLE2              | 5383507.9003756763413548
-pn total stress           | BAFFLE3              | 5809956.9257356245070696
-pn total stress           | BAFFLE4              | 4344219.9605469880625606
-pn total stress           | BAFFLE5              | 4393302.0166770955547690
-pn total stress           | BAFFLE6              | 3695482.3364972909912467
-max temperature           | THERMAL_LAYER        | 944.7437798272266036
+pn total stress           | LOAD_LAYER_INSIDE    | 22580381.8820417113602161
+pn total stress           | LOAD_LAYER_MIDDLE    | 4654438.5777609879150987
+pn total stress           | LOAD_LAYER_OUTSIDE   | 22371466.7254532352089882
+pn total stress           | STRINGERS            | 11842392.0648059286177158
+pn total stress           | BAFFLE1              | 4536781.8522003004327416
+pn total stress           | BAFFLE2              | 5374798.0611114148050547
+pn total stress           | BAFFLE3              | 5807657.2479330794885755
+pn total stress           | BAFFLE4              | 4342689.5631873980164528
+pn total stress           | BAFFLE5              | 4392724.6258687674999237
+pn total stress           | BAFFLE6              | 3695228.2594601646997035
+max temperature           | THERMAL_LAYER        | 944.7416063613779897
 max temperature           | AIR_GAP              | -1.0000000000000000 
-max temperature           | LOAD_LAYER_INSIDE    | 420.0684840994733804
-max temperature           | LOAD_LAYER_MIDDLE    | 411.3637825782470827
-max temperature           | LOAD_LAYER_OUTSIDE   | 402.7765276716506833
-ks temperature            | THERMAL_LAYER        | 1073.6764156857964281
+max temperature           | LOAD_LAYER_INSIDE    | 419.7261188956322258
+max temperature           | LOAD_LAYER_MIDDLE    | 410.9951648191707250
+max temperature           | LOAD_LAYER_OUTSIDE   | 402.4296954838118836
+ks temperature            | THERMAL_LAYER        | 1073.6742702299745815
 ks temperature            | AIR_GAP              | -1.0000000000000000 
-ks temperature            | LOAD_LAYER_INSIDE    | 474.1342090540792924
-ks temperature            | LOAD_LAYER_MIDDLE    | 463.6975712421912021
-ks temperature            | LOAD_LAYER_OUTSIDE   | 453.5754418003505180
-pn temperature            | THERMAL_LAYER        | 943.3367264297610291
+ks temperature            | LOAD_LAYER_INSIDE    | 473.8928677403011420
+ks temperature            | LOAD_LAYER_MIDDLE    | 463.4770405812163858
+ks temperature            | LOAD_LAYER_OUTSIDE   | 453.3610619913084747
+pn temperature            | THERMAL_LAYER        | 943.3348879453977816
 pn temperature            | AIR_GAP              | -1.0000000000000000 
-pn temperature            | LOAD_LAYER_INSIDE    | 404.0758234034292968
-pn temperature            | LOAD_LAYER_MIDDLE    | 394.9970738593551687
-pn temperature            | LOAD_LAYER_OUTSIDE   | 386.1936343817691863
-max temperature           | LOAD_LAYER_INSIDE    | 420.0684840994733804
+pn temperature            | LOAD_LAYER_INSIDE    | 403.9266228790241371
+pn temperature            | LOAD_LAYER_MIDDLE    | 394.8645251731553003
+pn temperature            | LOAD_LAYER_OUTSIDE   | 386.0657366541020679
+max temperature           | LOAD_LAYER_INSIDE    | 419.7261188956322258
 -----------------------------------------------------------------
 ```
 
@@ -89,9 +89,9 @@ max total stress          | BAFFLE5              | 3293221.6000000000931323
 max total stress          | BAFFLE6              | 2870889.8999999999068677
 ks total stress           | THERMAL_LAYER        | 21870927.1589377336204052
 ks total stress           | AIR_GAP              | -1.0000000000000000 
-ks total stress           | LOAD_LAYER_INSIDE    | 24300238.3244021348655224
+ks total stress           | LOAD_LAYER_INSIDE    | 24300237.4999581836163998
 ks total stress           | LOAD_LAYER_MIDDLE    | inf                 
-ks total stress           | LOAD_LAYER_OUTSIDE   | 22378104.8432948291301727
+ks total stress           | LOAD_LAYER_OUTSIDE   | 22378107.5234281942248344
 ks total stress           | STRINGERS            | 15366663.0691398270428181
 ks total stress           | BAFFLE1              | 6177328.6788975540548563
 ks total stress           | BAFFLE2              | 6588284.2913628630340099
@@ -101,9 +101,9 @@ ks total stress           | BAFFLE5              | 3308947.9343425636179745
 ks total stress           | BAFFLE6              | 2870902.8094179169274867
 pn total stress           | THERMAL_LAYER        | 13809865.4590033665299416
 pn total stress           | AIR_GAP              | -1.0000000000000000 
-pn total stress           | LOAD_LAYER_INSIDE    | 15899422.7865497898310423
+pn total stress           | LOAD_LAYER_INSIDE    | 15899402.8307418879121542
 pn total stress           | LOAD_LAYER_MIDDLE    | 3700859.5557449827902019
-pn total stress           | LOAD_LAYER_OUTSIDE   | 16204040.9630022048950195
+pn total stress           | LOAD_LAYER_OUTSIDE   | 16204054.4484332390129566
 pn total stress           | STRINGERS            | 9869072.9211593233048916
 pn total stress           | BAFFLE1              | 3926619.9051410094834864
 pn total stress           | BAFFLE2              | 4405755.7517406176775694
@@ -128,4 +128,5 @@ pn temperature            | LOAD_LAYER_MIDDLE    | 341.2609735866105325
 pn temperature            | LOAD_LAYER_OUTSIDE   | 333.7065394195976182
 max temperature           | LOAD_LAYER_INSIDE    | 381.0585757033406935
 -----------------------------------------------------------------
+
 ```
