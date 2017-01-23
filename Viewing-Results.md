@@ -12,7 +12,7 @@ To view the mesh open the nozzle.msh file in Gmsh. The thermal elements are the 
 
 ### Raw data
 
-von Mises stresses are written to files **STRESS.xx** where **xx** is an integer denoting the component of the nozzle. For example 0 corresponds to the thermal layer (**STRESS.0**), 1 corresponds to the inner load layer, 2 to the middle load layer, 3 to the outer load layer, 4 to the stringers, and 5 through 12 to baffles 1 through 6, ordered left-to-right in increasing x-coordinate. Local material coordinate system strains are written to files **STRAINXX.xx** and **STRAINYY.xx** where *xx* is an integer denoting the component of the nozzle as above. The local material coordinate system strains are used for the maximum failure strain criterion.
+von Mises stresses are written to files **STRESS.xx** where **xx** is an integer denoting the component of the nozzle. For example 0 corresponds to the thermal layer (**STRESS.0**), 1 corresponds to the inner load layer, 2 to the middle load layer, 3 to the outer load layer, 4 to the stringers, and 5 through 10 to baffles 1 through 6, ordered left-to-right in increasing x-coordinate. Local material coordinate system strains are written to files **STRAINXX.xx** and **STRAINYY.xx** where *xx* is an integer denoting the component of the nozzle as above. The local material coordinate system strains are used for the maximum failure strain criterion.
 
 Temperatures are written to files **TEMP.xx**. For example the thermal layer temperatures are written to **TEMP.0**, inner load layer **TEMP.1**, middle load layer **TEMP.2**, and outer load layer **TEMP.3**.
 
