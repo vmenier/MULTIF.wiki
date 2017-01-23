@@ -6,7 +6,17 @@ Euler and RANS CFD results can be visualized by opening the appropriate flow fil
 
 ## Thermal and Stress Results
 
+### Mesh
+
 To view the mesh open the nozzle.msh file in Gmsh. The thermal elements are the quad elements and the stress elements are the triangular elements.
+
+### Raw data
+
+von Mises stresses are written to files **STRESS.xx** where **xx** is an integer denoting the component of the nozzle. For example 0 corresponds to the thermal layer (**STRESS.0**), 1 corresponds to the inner load layer, 2 to the middle load layer, 3 to the outer load layer, 4 to the stringers, and 5 through 12 to baffles 1 through 6, ordered left-to-right in increasing x-coordinate. Local material coordinate system strains are written to files **STRAINXX.xx** and **STRAINYY.xx** where *xx* is an integer denoting the component of the nozzle as above. The local material coordinate system strains are used for the maximum failure strain criterion.
+
+Temperatures are written to files **TEMP.xx**. For example the thermal layer temperatures are written to **TEMP.0**, inner load layer **TEMP.1**, middle load layer **TEMP.2**, and outer load layer **TEMP.3**.
+
+### Viewing temperatures and stresses
 
 To view temperatures or stresses after an analysis, mercurial, cmake, xp2exo, and associated dependencies need to be installed. xp2exo can be compiled and installed with the following steps:
 1 Install exodusII libraries. On Ubuntu these can be obtained from your package manager. For example, use ``apt-get install libexodusii-dev``  
