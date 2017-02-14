@@ -1,9 +1,9 @@
 Running the nozzle model requires the following elements to be installed:
 
-* meshutils : a simple in-house C code embedded in MULTIF used for CAD and pre-/post-processing, 
-* SU2 : CFD code developed at Stanford, 
-* GMsh : an open source mesh generator, 
-* AEROS : finite element code developed at Stanford.
+* meshutils : a simple in-house C code embedded in MULTIF used for CAD and pre-/post-processing.
+* SU2 : custom version of CFD code developed at Stanford. **Required version: at least commit 0fe45fcfc from 07-12-2016.**
+* GMsh : an open source mesh generator. **Required version: at least 2.13.1.**
+* AEROS : finite element code developed at Stanford. **Required version: at least revision 18365474e8fc from 01-03-2017.**
 
 ## meshutils
 
@@ -67,7 +67,7 @@ This version of SU2 includes a local under-relaxation coefficient and a local CF
 
 ## Gmsh
 
-Currently Gmsh must be compiled from the source code with openCASCADE support. To do so, obtain the Gmsh source code (see [http://gmsh.info/src/](http://gmsh.info/src/)) and ensure openCASCADE is installed (this can be done via package manager for Linux distributions, for example on Ubuntu the liboce-foundation-dev and/or liboce-modeling-dev packages suffice). A bug has also been found in Gmsh, and a modified source file must be included before compilation. Contact us to obtain the file. Once this is done, on Linux, the following example set of instructions have been successfully used:  
+Currently Gmsh must be compiled from the source code with openCASCADE support. To do so, obtain the Gmsh source code (see [http://gmsh.info/src/](http://gmsh.info/src/)) and ensure openCASCADE is installed (this can be done via package manager for Linux distributions, for example on Ubuntu the liboce-foundation-dev and/or liboce-modeling-dev packages suffice). **A bug has also been found in Gmsh, and a modified source file must be included before compilation. Contact us to obtain the file.** Once this is done, on Linux, the following example set of instructions have been successfully used:  
 
 ```
 tar -zxvf gmsh-2.13.1-source.tgz  
@@ -100,3 +100,9 @@ AERO-S is the general-purpose finite element code developed by the FRG at Stanfo
    * For errors relating to `tbb`, add `-ltbb` and `-ltbbmalloc` to CMakeLists.txt
    * For errors related to `std::remainder`, a file may need to be edited. Contact us if this occurs.
 5. `make install`
+
+To check the version and date of your aero-s repository, the following mercurial command is useful:
+
+```
+hg log -r . --template "v{latesttag}--{date|isodate}--{node|short}\n"
+```
