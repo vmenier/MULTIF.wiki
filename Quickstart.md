@@ -12,6 +12,29 @@ Running an aerothermostructural analysis for a nozzle is easy using MULTI-F. Exa
 8. Call ``python runModel.py -f general_standard.cfg -l 0`` to run the low-fidelity (1st fidelity level defined in the config file) analysis. A lot of information will be printed to the screen and many text files will be created in your directory containing stresses, temperatures, etc. 
 9. Open ``results.out`` to view the requested function outputs.
 
+The outputs should also be printed to the screen and should be close to:
+
+```
+-----------------------------------------------------------------
+Item                      | Component            | Value               
+-----------------------------------------------------------------
+mass                      |                      | 32.6905319853395540 
+thrust                    |                      | 21478.2240056663285941
+pn temp ratio             | LOAD_LAYER_INSIDE    | 0.4303526246221295  
+pn failure criteria       | THERMAL_LAYER        | 0.1158956185329379  
+pn failure criteria       | LOAD_LAYER_INSIDE    | 0.0510210518503443  
+pn failure criteria       | LOAD_LAYER_MIDDLE    | 0.1973790591028202  
+pn failure criteria       | LOAD_LAYER_OUTSIDE   | 0.0359948317656609  
+pn failure criteria       | STRINGERS            | 0.0238579361295936  
+pn failure criteria       | BAFFLE1              | 0.0029754252186945  
+pn failure criteria       | BAFFLE2              | 0.0075547808581693  
+pn failure criteria       | BAFFLE3              | 0.0068399517880613  
+pn failure criteria       | BAFFLE4              | 0.0046712230804711  
+pn failure criteria       | BAFFLE5              | 0.0027432405673371  
+pn failure criteria       | BAFFLE6              | 0.0022289951323969  
+-----------------------------------------------------------------
+```
+
 ## Running an optimization / using constraints
 
 To run a deterministic low-fidelity optimization (the same one described in the MULTI-F documentation), Dakota will need to be installed. In addition, NPSOL is used to solve the optimization problem, but another algorithm can be substituted.
