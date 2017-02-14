@@ -27,7 +27,7 @@ To run a deterministic low-fidelity optimization (the same one described in the 
 9. Open the generated Dakota input file ``det-opt.in`` and inspect it to ensure that it is correct for your computer (i.e. number of cores for parallel calculations is right, etc.). If not, alter the ``genDakotaInput.py`` file and repeat from step 8. Close the file.
 10. Call ``dakota -i det-opt.in -o det-opt.out`` from your local directory to start the optimization.
 
-This optimization converged using NPSOL with 2,016 unique low-fidelity function evaluations.
+This optimization converged using NPSOL with 2,016 unique low-fidelity function evaluations. The optimal nozzle shape is shown below:
 
 ![Low-fidelity optimal deterministic nozzle shape](http://web.stanford.edu/~rfenrich/det-lo-optimal-shape.png)
 
