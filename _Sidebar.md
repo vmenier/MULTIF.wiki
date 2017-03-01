@@ -1,5 +1,6 @@
 * [[Home]]
 * [[Quickstart]]
+* [[Quickstart (Inverse Problem)]]
 * [[Installation]]
   * [[Fluid-only installation]]
   * [[Verifying the Installation]]
