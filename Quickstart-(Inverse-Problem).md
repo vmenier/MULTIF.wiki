@@ -1,6 +1,6 @@
 Setting up the code for a particular type of inverse problem should be relatively easy. In particular, here we consider a problem where the temperature profile at the wall of the nozzle is specified in addition to the inlet stagnation pressure, inlet stagnation temperature, and atmospheric pressure and temperature. Quantities of interest include thrust, the pressure profile at the wall, and the internal nozzle pressure and velocity fields.
 
-**Currently the inverse problem is only available for low-fidelity (quasi-1D area averaged flow) and high-fidelity (RANS) aerodynamic analyses.**
+**Currently this inverse problem problem formulation is only available for low-fidelity (quasi-1D area averaged flow) and high-fidelity (RANS) aerodynamic analyses.**
 
 ## Running an forward analysis
 
