@@ -9,6 +9,21 @@ The following scalar responses can be provided:
 * ``VOLUME`` - the volume of the nozzle including baffles and stringers
 * ``THRUST`` - the thrust determined from an integral over the exit area of the nozzle
 
+### Field Responses
+
+The following responses for a field at specified points can be provided:
+
+* ``WALL_PRESSURE`` - the pressure at the wall of the nozzle for specified x-coordinates
+* ``PRESSURE`` - the pressure in the nozzle flow for specified (x,r) coordinate pairs
+* ``VELOCITY`` - the velocity in the nozzle flow for specified (x,r) coordinate pairs
+
+Points are specified by the ``RESPONSENAME_LOCATIONS`` keyword for which a vector (in the case of wall pressure) or array (in the case of pressure and velocity) of points is provided. Alternatively a string denoting a filename can be specified by this keyword, in which case the points will be read in from the given filename. For example for the pressure, 4 points are specified. Alternatively these points can be read from a plain-formatted file pressure_locations.in.
+
+```
+PRESSURE_LOCATIONS= (0.0000, 0.3; 0.2124, 0.3; 0.3343, 0.3; 0.6700, 0.3)
+%PRESSURE_LOCATIONS= pressure_locations.in
+```
+
 ### Dimensional Scalar Outputs for Fields
 
 In addition, scalar values can be provided for the stress and temperature fields in each component (listed in order: wall layers inside to outside, stringers, baffles in increasing x-coordinate) . Dimensional values can be returned for all nozzle components by specifying:
