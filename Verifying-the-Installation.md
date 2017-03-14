@@ -8,21 +8,20 @@ When calling ``python runModel.py -f general_standard.cfg -l 0``, the following 
 -----------------------------------------------------------------
 Item                      | Component            | Value               
 -----------------------------------------------------------------
-mass                      |                      | 32.6905319853395540 
-thrust                    |                      | 21478.2240056663285941
-pn temp ratio             | LOAD_LAYER_INSIDE    | 0.4310764320878319  
-pn failure criteria       | THERMAL_LAYER        | 0.4363653735736391  
-pn failure criteria       | LOAD_LAYER_INSIDE    | 0.0775839857178532  
-pn failure criteria       | LOAD_LAYER_MIDDLE    | 0.0019233980729317  
-pn failure criteria       | LOAD_LAYER_OUTSIDE   | 0.0598190955919730  
-pn failure criteria       | STRINGERS            | 0.0261206544413289  
-pn failure criteria       | BAFFLE1              | 0.0015032865244089  
-pn failure criteria       | BAFFLE2              | 0.0054229145167439  
-pn failure criteria       | BAFFLE3              | 0.0039912586522420  
-pn failure criteria       | BAFFLE4              | 0.0018006889049530  
-pn failure criteria       | BAFFLE5              | 0.0015627043433095  
-pn failure criteria       | BAFFLE6              | 0.0009351997776391  
------------------------------------------------------------------
+mass                      |                      | 31.7141661400078441 
+thrust                    |                      | 16859.5106392316156416
+pn temp ratio             | LOAD_LAYER_INSIDE    | 0.4952104534143177  
+pn failure criteria       | THERMAL_LAYER        | 0.4264586236248747  
+pn failure criteria       | LOAD_LAYER_INSIDE    | 0.0780071023394266  
+pn failure criteria       | LOAD_LAYER_MIDDLE    | 0.0021311634030318  
+pn failure criteria       | LOAD_LAYER_OUTSIDE   | 0.0818481968429789  
+pn failure criteria       | STRINGERS            | 0.0208345876120597  
+pn failure criteria       | BAFFLE1              | 0.0031538107248940  
+pn failure criteria       | BAFFLE2              | 0.0049792756577705  
+pn failure criteria       | BAFFLE3              | 0.0051747189973916  
+pn failure criteria       | BAFFLE4              | 0.0034316540238273  
+pn failure criteria       | BAFFLE5              | 0.0030205086025493  
+pn failure criteria       | BAFFLE6              | 0.0026600879182073  
 -----------------------------------------------------------------
 ```
 
@@ -34,19 +33,19 @@ When calling ``python runModel.py -f general_standard.cfg -l 1``, the following 
 -----------------------------------------------------------------
 Item                      | Component            | Value               
 -----------------------------------------------------------------
-mass                      |                      | 32.6905319853395540 
-thrust                    |                      | 23713.9620224895807041
-pn temp ratio             | LOAD_LAYER_INSIDE    | 0.3926536333831974  
-pn failure criteria       | THERMAL_LAYER        | 0.4148529509557440  
-pn failure criteria       | LOAD_LAYER_INSIDE    | 0.0790340301643089  
-pn failure criteria       | LOAD_LAYER_MIDDLE    | 0.0022010595419954  
-pn failure criteria       | LOAD_LAYER_OUTSIDE   | 0.0590687784436426  
-pn failure criteria       | STRINGERS            | 0.0442532279245322  
-pn failure criteria       | BAFFLE1              | 0.0018036837868495  
-pn failure criteria       | BAFFLE2              | 0.0056849495977485  
-pn failure criteria       | BAFFLE3              | 0.0037604927066860  
-pn failure criteria       | BAFFLE4              | 0.0032887843676034  
-pn failure criteria       | BAFFLE5              | 0.0031992207949891  
-pn failure criteria       | BAFFLE6              | 0.0035632871530047  
+mass                      |                      | 31.7141661400078441 
+thrust                    |                      | 21144.3272424070637499
+pn temp ratio             | LOAD_LAYER_INSIDE    | 0.4593764310668330  
+pn failure criteria       | THERMAL_LAYER        | 0.4187552617751427  
+pn failure criteria       | LOAD_LAYER_INSIDE    | 0.0795359528668934  
+pn failure criteria       | LOAD_LAYER_MIDDLE    | 0.0017191643101694  
+pn failure criteria       | LOAD_LAYER_OUTSIDE   | 0.0725610182457924  
+pn failure criteria       | STRINGERS            | 0.0339420336122747  
+pn failure criteria       | BAFFLE1              | 0.0029735121215195  
+pn failure criteria       | BAFFLE2              | 0.0050338518143656  
+pn failure criteria       | BAFFLE3              | 0.0047251113478976  
+pn failure criteria       | BAFFLE4              | 0.0017531464437780  
+pn failure criteria       | BAFFLE5              | 0.0019734398611393  
+pn failure criteria       | BAFFLE6              | 0.0014759049087168  
 -----------------------------------------------------------------
 ```
