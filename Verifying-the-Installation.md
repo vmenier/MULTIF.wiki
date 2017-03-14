@@ -34,18 +34,18 @@ When calling ``python runModel.py -f general_standard.cfg -l 1``, the following 
 Item                      | Component            | Value               
 -----------------------------------------------------------------
 mass                      |                      | 31.7141661400078441 
-thrust                    |                      | 21144.3272424070637499
-pn temp ratio             | LOAD_LAYER_INSIDE    | 0.4593764310668330  
-pn failure criteria       | THERMAL_LAYER        | 0.4187552617751427  
-pn failure criteria       | LOAD_LAYER_INSIDE    | 0.0795359528668934  
-pn failure criteria       | LOAD_LAYER_MIDDLE    | 0.0017191643101694  
-pn failure criteria       | LOAD_LAYER_OUTSIDE   | 0.0725610182457924  
-pn failure criteria       | STRINGERS            | 0.0339420336122747  
-pn failure criteria       | BAFFLE1              | 0.0029735121215195  
-pn failure criteria       | BAFFLE2              | 0.0050338518143656  
-pn failure criteria       | BAFFLE3              | 0.0047251113478976  
-pn failure criteria       | BAFFLE4              | 0.0017531464437780  
-pn failure criteria       | BAFFLE5              | 0.0019734398611393  
-pn failure criteria       | BAFFLE6              | 0.0014759049087168  
+thrust                    |                      | 21144.2559284642884450
+pn temp ratio             | LOAD_LAYER_INSIDE    | 0.4593491455206540  
+pn failure criteria       | THERMAL_LAYER        | 0.4187536299895779  
+pn failure criteria       | LOAD_LAYER_INSIDE    | 0.0795402917309799  
+pn failure criteria       | LOAD_LAYER_MIDDLE    | 0.0017191541775842  
+pn failure criteria       | LOAD_LAYER_OUTSIDE   | 0.0725535777628483  
+pn failure criteria       | STRINGERS            | 0.0339563219861920  
+pn failure criteria       | BAFFLE1              | 0.0029735162383773  
+pn failure criteria       | BAFFLE2              | 0.0050337694601199  
+pn failure criteria       | BAFFLE3              | 0.0047244068532356  
+pn failure criteria       | BAFFLE4              | 0.0017536915187818  
+pn failure criteria       | BAFFLE5              | 0.0019738040490732  
+pn failure criteria       | BAFFLE6              | 0.0014777630542149  
 -----------------------------------------------------------------
 ```
