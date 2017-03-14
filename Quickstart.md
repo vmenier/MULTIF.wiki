@@ -18,20 +18,20 @@ The outputs should also be printed to the screen and should be close to:
 -----------------------------------------------------------------
 Item                      | Component            | Value               
 -----------------------------------------------------------------
-mass                      |                      | 32.6905319853395540 
-thrust                    |                      | 21478.2240056663285941
-pn temp ratio             | LOAD_LAYER_INSIDE    | 0.4310764320878319  
-pn failure criteria       | THERMAL_LAYER        | 0.4363653735736391  
-pn failure criteria       | LOAD_LAYER_INSIDE    | 0.0775839857178532  
-pn failure criteria       | LOAD_LAYER_MIDDLE    | 0.0019233980729317  
-pn failure criteria       | LOAD_LAYER_OUTSIDE   | 0.0598190955919730  
-pn failure criteria       | STRINGERS            | 0.0261206544413289  
-pn failure criteria       | BAFFLE1              | 0.0015032865244089  
-pn failure criteria       | BAFFLE2              | 0.0054229145167439  
-pn failure criteria       | BAFFLE3              | 0.0039912586522420  
-pn failure criteria       | BAFFLE4              | 0.0018006889049530  
-pn failure criteria       | BAFFLE5              | 0.0015627043433095  
-pn failure criteria       | BAFFLE6              | 0.0009351997776391  
+mass                      |                      | 31.7141661400078441 
+thrust                    |                      | 16859.5106392316156416
+pn temp ratio             | LOAD_LAYER_INSIDE    | 0.4952104534143177  
+pn failure criteria       | THERMAL_LAYER        | 0.4264586236248747  
+pn failure criteria       | LOAD_LAYER_INSIDE    | 0.0780071023394266  
+pn failure criteria       | LOAD_LAYER_MIDDLE    | 0.0021311634030318  
+pn failure criteria       | LOAD_LAYER_OUTSIDE   | 0.0818481968429789  
+pn failure criteria       | STRINGERS            | 0.0208345876120597  
+pn failure criteria       | BAFFLE1              | 0.0031538107248940  
+pn failure criteria       | BAFFLE2              | 0.0049792756577705  
+pn failure criteria       | BAFFLE3              | 0.0051747189973916  
+pn failure criteria       | BAFFLE4              | 0.0034316540238273  
+pn failure criteria       | BAFFLE5              | 0.0030205086025493  
+pn failure criteria       | BAFFLE6              | 0.0026600879182073  
 -----------------------------------------------------------------
 ```
 
