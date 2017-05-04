@@ -65,6 +65,8 @@ This version of SU2 includes a local under-relaxation coefficient and a local CF
 
 ```
 
+** Note : ** If you are using the adjoint gradients computation in MULTIF, you need to configure SU2 with Automatic Differentiation (AD) support (see [Information about AD build](https://github.com/vmenier/SU2/wiki/AD-Build)).
+
 ## Gmsh
 
 Currently Gmsh must be compiled from the source code with openCASCADE support. To do so, obtain the Gmsh source code (see [http://gmsh.info/src/](http://gmsh.info/src/)) and ensure openCASCADE is installed (this can be done via package manager for Linux distributions, for example on Ubuntu the liboce-foundation-dev and/or liboce-modeling-dev packages suffice). **A bug has also been found in Gmsh, and a modified source file must be included before compilation. Contact us to obtain the file.** Once this is done, on Linux, the following example set of instructions have been successfully used:  
