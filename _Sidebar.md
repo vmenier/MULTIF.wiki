@@ -10,6 +10,7 @@
   * [[Nozzle Definition]]
   * [[Design Variables]]
   * [[Output Responses]]
+  * [[Adjoint Capabilities]]
 * [[Input File]]
 * [[Output File]]
 * [[Viewing Results]]
