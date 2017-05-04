@@ -1,4 +1,8 @@
-Discrete adjoint capabilities are now available in MULTIF, in addition to finite differences. The only additional options in the MULTIF configuration file related to gradients computation are the following.
+Discrete adjoint capabilities are now available in MULTIF, in addition to finite differences.
+
+**Important note** : This requires the latest custom version of SU2 (see [[Installation#su2]]) configured with Automatic Differentiation (AD) support (see [Information about AD build](https://github.com/vmenier/SU2/wiki/AD-Build)).
+
+The only additional options in the MULTIF configuration file related to gradients computation are the following.
 
 ```
 % ---- GRADIENTS COMPUTATIONS ----
