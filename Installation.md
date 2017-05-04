@@ -65,7 +65,7 @@ This version of SU2 includes a local under-relaxation coefficient and a local CF
 
 ```
 
-** Note : ** If you are using the adjoint gradients computation in MULTIF, you need to configure SU2 with Automatic Differentiation (AD) support (see [Information about AD build](https://github.com/vmenier/SU2/wiki/AD-Build)).
+**Note :** If you are using the adjoint gradients computation in MULTIF, you need to configure SU2 with Automatic Differentiation (AD) support (see [Information about AD build](https://github.com/vmenier/SU2/wiki/AD-Build)).
 
 ## Gmsh
 
