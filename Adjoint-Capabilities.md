@@ -19,7 +19,22 @@ Note that even if this option is set to NO, gradients might be computed if they 
 
 An example is available in {MULTIF_ROOT}/example/thrust_gradients.
 
+**Note**: The latest custom version of SU2 is required to run this example.
+
 The input files are the following:
 * thrust_gradients.cfg : configuration file for MULTIF.
 * params.in : a Dakota input file containing the values of the design variables and requesting the value and gradients computations for thrust.
+
+This example can be run using this command line:
+```
+python /path/to/MULTIF/runModel.py -f thrust_gradients_ad.cfg -l 0 -n 7
+```
+
+Three fidelity levels are defined in ``thrust_gradients_ad.cfg``, for which only the mesh complexities change.
+
+The gradients will be outputted in two different files:
+* in  ``grad.dat`` : as required by the ``OUTPUT_GRADIENTS`` options, 
+* and in ``results.out``, the dakota interface file.
+
+
 
