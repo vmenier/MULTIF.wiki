@@ -77,7 +77,7 @@ mkdir gmsh-2.13.1-build
 cd gmsh-2.13.1-build  
 cmake ../path/to/gmsh/source  
 cmake -DENABLE_FLTK:BOOL=OFF -DCMAKE_INSTALL_PREFIX=/path/to/install/location .  
-cmake -DDEFAULT=0 -DENABLE_BUILD_LIB=1 -DENABLE_BUILD_SHARED=1 .  
+cmake -DDEFAULT=0 -DENABLE_BUILD_LIB=1 -DENABLE_BUILD_SHARED=1 -DENABLE_MESH=1 -DENABLE_PARSER=1 .  
 make lib  
 make shared  
 make install
