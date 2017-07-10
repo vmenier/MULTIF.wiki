@@ -13,4 +13,6 @@ The nozzle model can be run using the following command line:
   $ python runModel.py -f optim_params.cfg -l 1
 ```
 
-where the inline parameter ` -l ` specifies which level of fidelity among those defined in the .cfg file is to be run.
+where the flag ` -l ` specifies which level of fidelity among those defined in the .cfg file is to be run. The first fidelity level is 0.
+
+Additional command line options can be specified including ``-n 8`` for parallel computation using 8 cores, ``-v 1`` to run a verification script after installation, and/or ``-d 1`` to use mesh deformation from a baseline mesh instead of mesh generation during CFD analyses.
