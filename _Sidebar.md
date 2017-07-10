@@ -1,6 +1,7 @@
 * [[Home]]
 * [[Quickstart]]
 * [[Quickstart (Inverse Problem)]]
+* [[Parameterization]]
 * [[Installation]]
   * [[Fluid-only installation]]
   * [[Verifying the Installation]]
