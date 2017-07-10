@@ -2,7 +2,7 @@ MULTI-F features a 2D axisymmetric and a 3D non-axisymmetric nozzle parameteriza
 
 The figure below shows the defining elements of the internal wall geometry for the 3D non-axisymmetric nozzle. A mapping is used to 'downsize' the 3D non-axisymmetric nozzle to an equivalent 2D axisymmetric nozzle, as described below.
 
-![3D Paramerization Schematic](/home/rick/Documents/Research/MULTIF/local/test/3d-param-schematic.png)
+![3D parameterization schematic](https://web.stanford.edu/~rfenrich/3d-param-schematic.png)
 
 ## Description of 2D Parameterization
 
