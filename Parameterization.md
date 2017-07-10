@@ -6,15 +6,16 @@ The figure below shows the defining elements of the internal wall geometry for t
 
 ## Description of 2D Parameterization
 
-
+The 2D axisymmetric parameterization uses a B-spline to parameterize the radius of the inner wall. Wall layer thicknesses are parameterized using piecewise linear distributions. All nozzle variation occurs in the X-coordinate.
 
 ## Description of 3D Parameterization
 
-
+The 3D non-axisymmetric parameterizaiton uses 3 B-splines and 2 additional parameters to define the shape of the inner wall. The B-splines are used to parameterize the shape of the nozzle centerline and major and minor axes of vertical elliptical cross-sections as a function of X. A shovel height and starting angle are used to define how the nozzle geometry morphs from axisymmetric before the throat to a flattened 'shovel'-like shape after the throat. Wall layer thicknesses are parameterized using piecewise bilinear distributions, as a function of the X-coordinate, and the angular coordinate in the Y-Z plane. The angle = 0 ray points parallel in the direction of the positive Y-axis. Thus, nozzle variation occurs in the X- and angular coordinate in the Y-Z plane.
 
 ## Mapping from 3D to 2D
 
-
+The centerline is ignored and set to be along the X-axis. The axisymmetric inner wall is determined to have the equivalent vertical plane cross-sectional area as that of the non-axisymmetric inner wall. Thickness distribution variation in the angular coordinate is averaged out.
 
 ## Mapping from 2D to 3D
 
+The equivalent 3D nozzle geometry is simply chosen to be the same 2D axisymmetric nozzle. Thus the 3D nozzle is also axisymmetric. This mapping is useful for comparing the 3D and 2D code results since the same axisymmetric geometry is used for both.
