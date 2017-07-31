@@ -16,13 +16,18 @@ The following responses for a field at specified points can be provided:
 * ``WALL_PRESSURE`` - the pressure at the wall of the nozzle for specified x-coordinates
 * ``PRESSURE`` - the pressure in the nozzle flow for specified (x,r) coordinate pairs
 * ``VELOCITY`` - the velocity in the nozzle flow for specified (x,r) coordinate pairs
+* ``XXX_TEMP_RATIO`` - the temperature ratio on the external surface of wall layer XXX for specified (x,theta) coordinate pairs
+* ``XXX_FAILURE_CRITERIA`` - the failure criteria on the external surface of wall layer XXX for specified (x,theta) coordinate pairs
 
-Points are specified by the ``RESPONSENAME_LOCATIONS`` keyword for which a vector (in the case of wall pressure) or array (in the case of pressure and velocity) of points is provided. Alternatively a string denoting a filename can be specified by this keyword, in which case the points will be read in from the given filename. For example for the pressure, 4 points are specified. Alternatively these points can be read from a plain-formatted file pressure_locations.in.
+Points are specified by the ``RESPONSENAME_LOCATIONS`` keyword for which a vector (in the case of wall pressure) or array (in the case of pressure, velocity, temperature ratio, or failure criteria) of points is provided. Alternatively a string denoting a filename can be specified by this keyword (for pressure and velocity only), in which case the points will be read in from the given filename. For example location specification for pressure and failure criteria in the thermal layer are shown below:
 
 ```
 PRESSURE_LOCATIONS= (0.0000, 0.3; 0.2124, 0.3; 0.3343, 0.3; 0.6700, 0.3)
 %PRESSURE_LOCATIONS= pressure_locations.in
+THERMAL_LAYER_FAILURE_CRITERIA_LOCATIONS= (0.01, 88; 0.07, 78; 0.12, 45; 0.22, 88; 0.22, 45; 0.655, 89)
 ```
+
+For the pressure, 4 points are specified, listed in pairs of dimensionalized (x,r) coordinates, which are separated by semicolons. Alternatively these points can be read from a plain-formatted file pressure_locations.in. For the thermal layer failure criteria, 6 points are specified, listed in pairs of dimensionalized (x,theta) coordinates, which are separated by semicolons. The theta coordinate is in degrees.
 
 ### Dimensional Scalar Outputs for Fields
 
