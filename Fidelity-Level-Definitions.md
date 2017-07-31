@@ -24,7 +24,9 @@ In addition, the following keywords can be specified in the config file for CFD 
 
 ## Analysis Types
 
-Five types of analysis can be specified: ``AEROTHERMOSTRUCTURAL``, ``AEROTHERMAL``, ``AEROSTRUCTURAL``, ``AERO``, or ``THERMOSTRUCTURAL``. Aerothermostructural calculations are one-way coupled: first the fluid analysis is performed, then a thermal analysis, and then a structural analysis. The exception is the quasi-1D fluid analysis which implements a 1-D conjugate heat transfer analysis. To perform a thermostructural analysis only (i.e. skip the aero analysis), an aero analysis must already have been performed for the same nozzle geometry and the ``nozzle.su2`` and ``nozzle.dat`` files from this analysis must be retained in the working directory. These two files will be referenced by the thermostructural analysis in order to define wall pressures and temperatures.
+Five types of analysis can be specified: ``AEROTHERMOSTRUCTURAL``, ``AEROTHERMAL``, ``AEROSTRUCTURAL``, ``AERO``, or ``THERMOSTRUCTURAL``. Aerothermostructural calculations are one-way coupled: first the fluid analysis is performed, then a thermal analysis, and then a structural analysis. The exception is the quasi-1D fluid analysis which implements a 1-D conjugate heat transfer analysis. 
+
+To perform a thermostructural analysis only (i.e. skip the aero analysis), an aero analysis must already have been performed for the same nozzle geometry and the mesh file ``nozzle.su2`` and the restart file ``nozzle.dat`` from this analysis must be retained in the working directory. These two files will be referenced by the thermostructural analysis in order to define wall pressures and temperatures.
 
 ## Thermostructural Analysis Fidelities
 
