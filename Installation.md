@@ -1,6 +1,6 @@
 Running the nozzle model requires the following programs to be installed:
 
-* SU2 (``darpa`` branch): custom version of CFD code developed at Stanford. **Required version: at least commit fa91ece from 01-03-2017 or commit 0e1e5b6 from 03-06-2017 for inference problem capabilities.**
+* SU2 (``darpa`` branch): custom version of CFD code developed at Stanford. **Required version: at least commit e701d33 from 6-16-17**
 * Gmsh : an open source mesh generator. **Required version: 3.0.5**
 * Open Cascade : open source computational geometry engine. **Required version: see Gmsh requirements.**
 * AEROS : finite element code developed at Stanford. **Required version: at least commit 0ba0438 from 10-19-17.**
