@@ -8,4 +8,4 @@ where the ``-n`` is used to specify the number of processors used when testing p
 
 A passed test means that your test results are within 1e-6 of their expected values. A diffed test means that the test results were within 1% of their expected values, which is not necessarily cause for concern. A failed test means that the test results were outside 1% of their expected values. All information pertaining to a failed test can be obtained by looking in the directory in which the test was run in which is given in the regression output file. Standard out and standard error filestreams are saved to ``stdout.txt`` and ``stderr.txt``, respectively.
 
-**Note that running the 2 high-fidelity regression tests will take a long time. The user can edit regression.py to avoid running these two tests.**
+**Note that running the 2 high-fidelity regression tests will take a long time (~3 hours on 8 cores each). The user can edit regression.py to avoid running these two tests.**
