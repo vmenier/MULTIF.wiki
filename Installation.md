@@ -1,37 +1,26 @@
-Running the nozzle model requires the following elements to be installed:
+Running the nozzle model requires the following programs to be installed:
 
-* meshutils : a simple in-house C code embedded in MULTIF used for CAD and pre-/post-processing.
-* SU2 : custom version of CFD code developed at Stanford. **Required version: at least commit fa91ece from 01-03-2017 or commit 0e1e5b6 from 03-06-2017 for inference problem capabilities.**
-* GMsh : an open source mesh generator. **Required version: at least 2.13.1.**
-* AEROS : finite element code developed at Stanford. **Required version: at least revision d2b3543a3dcb from 03-01-2017.**
+* SU2 (``darpa`` branch): custom version of CFD code developed at Stanford. **Required version: at least commit fa91ece from 01-03-2017 or commit 0e1e5b6 from 03-06-2017 for inference problem capabilities.**
+* Gmsh : an open source mesh generator. **Required version: 3.0.5**
+* Open Cascade : open source computational geometry engine. **Required version: see Gmsh requirements.**
+* AEROS : finite element code developed at Stanford. **Required version: at least commit 0ba0438 from 10-19-17.**
+* SWIG : software development tool for connecting C and Python programs. **Required version: any recent version**
 
-## meshutils
+## MULTI-F
 
-Meshutils is a simple in-house C code embedded in the MULTIF python module. It computes the nozzle shape parameterization and performs all the pre- post-processing operations. The C functions are directly called from python.
+Several libraries need to be compiled in order to use MULTI-F. These libraries include meshing utilities (MULTIF/multif/meshutils), interpolation utilities (MULTIF/multif/mshint), and a C version of the low-fidelity model. During the compilation process, the include, source, and library directories of Gmsh, and the include and library directories of OpenCascade need to be referenced.
 
-To compile meshutils, first change the current directory to the one containing the core of multif:
-
-```
-$ cd /Path/to/MULTIF
-$ cd multif/
-```
-
-Then, run the following command, which require to specify the location of the Gmsh include files and library.
+To install MULTI-F, first change to the MULTIF\multif directory. Then run the following command, replacing the include directories and library directories with the correct ones for your computer:
 
 ```
-$ python setup.py build_ext --inplace --include-dirs=/path/to/Gmsh/include/gmsh --library-dirs=/path/to/Gmsh/install/lib
+python setup.py build_ext --inplace --include-dirs=/home/user/codes/gmsh/gmsh-3.0.5-install/include/gmsh:/home/user/codes/gmsh/gmsh-3.0.5-source:/home/user/codes/OCC/opencascade-7.2.0-install/include/opencascade --library-dirs=/home/user/codes/gmsh/gmsh-3.0.5-install/lib:/home/user/codes/OCC/opencascade-7.2.0-install/lib
 ```
 
-This will compile meshutils and create a python module to be imported in multif.
-
-
-**NB:** Running the setup requires to have SWIG installed. SWIG is a widely used software development tool that connects programs written in C with python. More information: [http://www.swig.org](http://www.swig.org)
-
-
+``_meshutils_module.so``, ``_mshint_module.so``, and ``_nozzle_module.so`` should now reside in your MULTIF/multif directory.  ``_quasi1dnozzle.so`` should reside in the MULTIF/multif/LOWF directory.
 
 ## SU2
 
-A custom version of SU2 is available on github:
+A custom version of SU2 is available on Github:
 
 ``
 $ git clone -b darpa https://github.com/vmenier/SU2.git
@@ -39,56 +28,29 @@ $ git clone -b darpa https://github.com/vmenier/SU2.git
 
 All the information needed to compile SU2 can be found here: [https://github.com/su2code/SU2/wiki/Installation](https://github.com/su2code/SU2/wiki/Installation)
 
+If you are using the adjoint gradients computation in MULTIF, you need to configure SU2 with Automatic Differentiation (AD) support (see [Information about AD build](https://github.com/vmenier/SU2/wiki/AD-Build)).
+
 Specific information for windows users: [https://github.com/su2code/SU2/wiki/Windows-Installation](https://github.com/su2code/SU2/wiki/Windows-Installation)
-
-This version of SU2 includes a local under-relaxation coefficient and a local CFL value for implicit simulations. To enable them, the following options were added to the configuration file:
-
-```
-
- % ---- Local CFL options ----
-
- % Activate local CFL? (YES/NO)
- CFL_ADAPT_LOCAL= YES
-
- % Parameters of the adaptive CFL number (factor down, factor up, CFL min value,   
- %                                        CFL max value )       
- CFL_ADAPT_LOCAL_PARAM= ( 0.1, 1.5, 1e-12, 30.0 ) 
-
- % ---- Under-relaxation options ----
- 
- % Activate local under-relaxation? (YES/NO)
- RELAXATION_LOCAL= YES
-
- % Maximum local variation percentage of the density at each time step,
- % and minimum value for the density
- HARD_LIMITING_PARAM= (0.25, 1e-5)
-
-```
-
-**Note :** If you are using the adjoint gradients computation in MULTIF, you need to configure SU2 with Automatic Differentiation (AD) support (see [Information about AD build](https://github.com/vmenier/SU2/wiki/AD-Build)).
 
 ## Gmsh
 
-Currently Gmsh must be compiled from the source code with openCASCADE support. To do so, obtain the Gmsh source code (see [http://gmsh.info/src/](http://gmsh.info/src/)) and ensure openCASCADE is installed (this can be done via package manager for Linux distributions, for example on Ubuntu the liboce-foundation-dev and/or liboce-modeling-dev packages suffice). **A bug has also been found in Gmsh, and a modified source file must be included before compilation. Contact us to obtain the file.** Once this is done, on Linux, the following example set of instructions have been successfully used:  
+Currently Gmsh must be compiled from the source code with Open Cascade support. To do so, obtain the Gmsh source code (see [http://gmsh.info/src/](http://gmsh.info/src/)) and ensure Open Cascade is installed. This may require compiling Open Cascade manually (see [https://www.opencascade.com/content/latest-release](here)) if the version installed via the package manager (lib-oce-foundation-dev and/or liboce-modeling-dev on Ubuntu) is too old. **Previously, a source code file needed to be replaced in Gmsh. This is no longer the case for Gmsh 3.0.5.** Once Open Cascade in installed, on Linux, the following example set of instructions have been successfully used:  
 
 ```
-tar -zxvf gmsh-2.13.1-source.tgz  
-mkdir gmsh-2.13.1-build  
-cd gmsh-2.13.1-build  
-cmake ../path/to/gmsh/source  
-cmake -DENABLE_FLTK:BOOL=OFF -DCMAKE_INSTALL_PREFIX=/path/to/install/location .  
-cmake -DDEFAULT=0 -DENABLE_BUILD_LIB=1 -DENABLE_BUILD_SHARED=1 -DENABLE_MESH=1 -DENABLE_PARSER=1 .  
-make lib  
-make shared  
-make install
-```  
+tar -zxvf gmsh-3.0.5-source.tgz
+mkdir gmsh-3.0.5-build
+cd gmsh-3.0.5-build
+cmake -DENABLE_FLTK:BOOL=OFF -DENABLE_MESH:BOOL=ON -DENABLE_PARSER:BOOL=ON -DCMAKE_INSTALL_PREFIX=/home/user/codes/gmsh-3.0.5-install -DENABLE_OCC:BOOL=ON -DCMAKE_CXX_FLAGS=-std=c++11 -DDEFAULT=0 -DENABLE_ANN:BOOL=ON -DENABLE_BUILD_LIB=1 -DENABLE_BUILD_SHARED=1 -DOCC_INC=/home/user/codes/opencascade-7.2.0-install/include/opencascade -DCMAKE_PREFIX_PATH=/home/user/codes/opencascade-7.2.0-install/lib /home/user/codes/gmsh-3.0.5-source
+make -j 8
+make install -j 8
+```
 
 Note that if you are a mac user, you can install Gmsh using Homebrew ([http://brew.sh](http://brew.sh)) by running the following command line:
 `brew install gmsh`
 
-## AERO-S
+## Aero-S
 
-AERO-S is the general-purpose finite element code developed by the FRG at Stanford. Installation instructions are included in the FEM-Manual.pdf found in the AERO-S source directory. A basic installation procedure is outlined below:
+Aero-S is the general-purpose finite element code developed by the FRG at Stanford. Installation instructions are included in the FEM-Manual.pdf found in the AERO-S source directory. A basic installation procedure is outlined below:
 
 1. Install flex and bison.
 2. Install Eigen3 ([http://eigen.tuxfamily.org](http://eigen.tuxfamily.org))
