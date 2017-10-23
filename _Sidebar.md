@@ -2,7 +2,6 @@
 * [[Using MULTI-F]]
   * [[Quickstart]]
   * [[Quickstart (Inverse Problem)]]
-  * [[Setting Up Problems]]
   * [[Viewing Results]]
   * [[Units]]
 * [[Installation]]
