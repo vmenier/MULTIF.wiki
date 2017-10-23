@@ -3,7 +3,7 @@ Running the nozzle model requires the following programs to be installed:
 * SU2 (``darpa`` branch): custom version of CFD code developed at Stanford. **Required version: at least commit e701d33 from 6-16-17**
 * Gmsh : an open source mesh generator. **Required version: 3.0.5**
 * Open Cascade : open source computational geometry engine. **Required version: see Gmsh requirements.**
-* AEROS : finite element code developed at Stanford. **Required version: at least commit 0ba0438 from 10-19-17.**
+* Aero-S : finite element code developed at Stanford. **Required version: at least commit 0ba0438 from 10-19-17.**
 * SWIG : software development tool for connecting C and Python programs. **Required version: any recent version**
 
 ## MULTI-F
@@ -50,7 +50,7 @@ Note that if you are a mac user, you can install Gmsh using Homebrew ([http://br
 
 ## Aero-S
 
-Aero-S is the general-purpose finite element code developed by the FRG at Stanford. Installation instructions are included in the FEM-Manual.pdf found in the AERO-S source directory. A basic installation procedure is outlined below:
+Aero-S is the general-purpose finite element code developed by the FRG at Stanford. Installation instructions are included in the FEM-Manual.pdf found in the Aero-S source directory. A basic installation procedure is outlined below:
 
 1. Install flex and bison.
 2. Install Eigen3 ([http://eigen.tuxfamily.org](http://eigen.tuxfamily.org))
