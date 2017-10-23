@@ -1,5 +1,5 @@
 * [[Home]]
-* [[Using MULTI-F]]
+* [[Using MULTIF]]
   * [[Quickstart]]
   * [[Quickstart (Inverse Problem)]]
   * [[Viewing Results]]
