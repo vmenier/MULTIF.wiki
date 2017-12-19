@@ -4,15 +4,15 @@ A single python script (`runModel.py`) is called for all fidelity levels, which 
 
 ![](http://stanford.edu/~menier/MULTIF/multif_io.png)
 
-## Running the Nozzle Model
+## Running in Serial
 
-The nozzle model can be run using the following command line:
+The nozzle model can be run using the following call:
 
 ```
   $ python runModel.py -f general.cfg -l 1
 ```
 
-where the flag ` -l ` specifies which level of fidelity (0-indexed) among those defined in the .cfg file is to be run.
+where the flag ` -l ` specifies which level of fidelity (0-indexed) among those defined in the .cfg file is to be run. In this case, fidelity level 1 is the 2nd fidelity level defined in the general.cfg config file, corresponding to a 1D non-ideal nozzle aerodynamic analysis, linear thermal analysis and nonlinear structural analysis.
 
 ## Running in Parallel 
 
