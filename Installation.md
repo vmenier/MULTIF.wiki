@@ -1,4 +1,4 @@
-Running the nozzle model requires the following programs to be installed:
+**Currently we recommend using the ``develop`` branch of MULTI-F to obtain all the new features.** Running the nozzle model requires the following programs to be installed:
 
 * SU2 (``nozzlethrust`` branch): custom version of CFD code developed at Stanford. **Required version: at least commit d715e5 from 11-2-17**
 * Gmsh : an open source mesh generator. **Required version: 3.0.5**
