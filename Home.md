@@ -22,7 +22,7 @@ To run MULTI-F in parallel (only aerodynamic analyses are parallelized), specify
   $ python runModel.py -f general.cfg -l 5 -n 1 -c 8
 ```
 
-where fidelity level 5 (corresponding to 2D RANS with a coarse mesh and associated thermostructural analysis) is run on 8 cores. Specifying number of tasks n > 1 is useful when finite difference gradients are used as multiple analyses can be run at the same time. Each task (analysis) will be run with the number of cores specified by the `-c` flag.
+where 1 coupled nozzle analysis for fidelity level 5 (corresponding to 2D RANS with a coarse mesh and associated thermostructural analysis) is run on 8 cores. Specifying number of tasks n > 1 is useful when finite difference gradients are used as multiple analyses can be run at the same time. Each task (analysis) will be run with the number of cores specified by the `-c` flag.
 
 ## Additional Flags
 To run the post-processing functions only after a nozzle analysis has already been performed use the ``-g 1`` flag.
