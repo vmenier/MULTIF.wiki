@@ -4,15 +4,25 @@ A single python script (`runModel.py`) is called for all fidelity levels, which 
 
 ![](http://stanford.edu/~menier/MULTIF/multif_io.png)
 
-
-## Running the nozzle model
+## Running the Nozzle Model
 
 The nozzle model can be run using the following command line:
 
 ```
-  $ python runModel.py -f optim_params.cfg -l 1
+  $ python runModel.py -f general.cfg -l 1
 ```
 
-where the flag ` -l ` specifies which level of fidelity among those defined in the .cfg file is to be run. The first fidelity level is 0.
+where the flag ` -l ` specifies which level of fidelity (0-indexed) among those defined in the .cfg file is to be run.
 
-Additional command line options can be specified including ``-n 8`` for parallel computation using 8 cores and ``-g 1`` to run the post-processing functions if a nozzle analysis has already been run.
+## Running in Parallel 
+
+To run MULTI-F in parallel (only aerodynamic analyses are parallelized), specify the `-n` and `-c` flags. `-n` specifies the number of tasks to run concurrently and `-c` specifies the number of processors to be used per task. One coupled nozzle analysis is considered to be one task. For example:
+
+```
+  $ python runModel.py -f general.cfg -l 5 -n 1 -c 8
+```
+
+where fidelity level 5 (corresponding to 2D RANS with a coarse mesh and associated thermostructural analysis) is run on 8 cores. Specifying number of tasks n > 1 is useful when finite difference gradients are used as multiple analyses can be run at the same time. Each task (analysis) will be run with the number of cores specified by the `-c` flag.
+
+## Additional Flags
+To run the post-processing functions only after a nozzle analysis has already been performed use the ``-g 1`` flag.
