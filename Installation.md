@@ -1,9 +1,9 @@
 Running the nozzle model requires the following programs to be installed:
 
-* SU2 (``darpa`` branch): custom version of CFD code developed at Stanford. **Required version: at least commit e701d33 from 6-16-17**
+* SU2 (``nozzlethrust`` branch): custom version of CFD code developed at Stanford. **Required version: at least commit d715e5 from 11-2-17**
 * Gmsh : an open source mesh generator. **Required version: 3.0.5**
 * Open Cascade : open source computational geometry engine. **Required version: see Gmsh requirements.**
-* Aero-S : finite element code developed at Stanford. **Required version: at least commit 84fdd44 from 10-25-17.**
+* Aero-S : finite element code developed at Stanford. **Required version: commit 84fdd44 from 10-25-17.**
 * SWIG : software development tool for connecting C and Python programs. **Required version: any recent version**
 
 ## MULTI-F
@@ -23,7 +23,7 @@ python setup.py build_ext --inplace --include-dirs=/home/user/codes/gmsh/gmsh-3.
 A custom version of SU2 is available on Github:
 
 ``
-$ git clone -b darpa https://github.com/vmenier/SU2.git
+$ git clone -b nozzlethrust https://github.com/vmenier/SU2.git
 ``
 
 All the information needed to compile SU2 can be found here: [https://github.com/su2code/SU2/wiki/Installation](https://github.com/su2code/SU2/wiki/Installation)
