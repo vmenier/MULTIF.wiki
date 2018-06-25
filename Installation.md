@@ -70,3 +70,13 @@ To check the version and date of your aero-s repository, the following mercurial
 ```
 hg log -r . --template "v{latesttag}--{date|isodate}--{node|short}\n"
 ```
+
+To checkout a specific commit, run the following:
+
+```
+hg revert -r 84fdd443b5fd --all
+hg update
+hg id -i
+```
+
+The last command should print the hash of the current commit which should be `84fdd443b5fd`.
