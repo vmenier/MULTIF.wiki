@@ -3,7 +3,7 @@
 * SU2 (``nozzlethrust`` branch): custom version of CFD code developed at Stanford. **Required version: at least commit d715e5 from 11-2-17**
 * Gmsh : an open source mesh generator. **Required version: 3.0.5**
 * Open Cascade : open source computational geometry engine. **Required version: see Gmsh requirements.**
-* Aero-S : finite element code developed at Stanford. **Recommended version: commit 84fdd44 from 10-25-17. More recent commits have a parsing bug.**
+* Aero-S : finite element code developed at Stanford. **Recommended version: commit 84fdd44 from 10-25-17. More recent commits have an input file parsing bug.**
 * SWIG : software development tool for connecting C and Python programs. **Required version: any recent version**
 
 ## MULTI-F
