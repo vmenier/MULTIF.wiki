@@ -58,7 +58,7 @@ Aero-S is the general-purpose finite element code developed by the FRG at Stanfo
 3. `cmake -DAERO=1 .`
 4. `make -j 8`
    * Ensure all directories in CMakeCache.txt are correct and manually change them if necessary
-   *If errors arise related to UF_long and/or SuiteSparse_long being undefined, then add `typedef long UF_long;` to the top of eigen3/Eigen/src/CholmodSupport/CholmodSupport.h and `typedef long SuiteSparse_long;` to the top of eigen3/Eigen/src/SPQRSupport/SuiteSparseQRSupport.h
+   * If errors arise related to UF_long and/or SuiteSparse_long being undefined, then add `typedef long UF_long;` to the top of eigen3/Eigen/src/CholmodSupport/CholmodSupport.h and `typedef long SuiteSparse_long;` to the top of eigen3/Eigen/src/SPQRSupport/SuiteSparseQRSupport.h
    * For other C++11 related errors, add `-std=c++0xx` to CMakeLists.txt
    * For certain errors with the GCC compilers, adding the compile flag `-fpermissive` will treat some errors as warnings
    * For errors relating to `tbb`, add `-ltbb` and `-ltbbmalloc` to CMakeLists.txt
