@@ -1,5 +1,6 @@
 **Currently we recommend using the ``feature_elliptical`` branch of MULTI-F to obtain all the new features.** Running the nozzle model requires the following programs to be installed:
 
+* Python 2: (code is not compatible with Python 3). **Requires Numpy 1.10.0 or greater and Scipy 0.14.0 or greater.**
 * SU2 (``nozzlethrust`` branch): custom version of CFD code developed at Stanford. **Required version: at least commit d715e5 from 11-2-17**
 * Gmsh : an open source mesh generator. **Required version: 3.0.5**
 * Open Cascade : open source computational geometry engine. **Required version: see Gmsh requirements.**
