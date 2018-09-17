@@ -54,7 +54,7 @@ Note that if you are a mac user, you can install Gmsh using Homebrew ([http://br
 Aero-S is the general-purpose finite element code developed by the FRG at Stanford. Installation instructions are included in the FEM-Manual.pdf found in the Aero-S source directory. A basic installation procedure is outlined below:
 
 1. Install flex and bison.
-2. Install Eigen3 ([http://eigen.tuxfamily.org](http://eigen.tuxfamily.org))
+2. Install Eigen3 ([http://eigen.tuxfamily.org](http://eigen.tuxfamily.org)) Versions 3.2.6 and 3.3.3 have been successfully used. Versions 3.3.9 does not work.
    * Add SuiteSparse library and includes to CMAKE_LIBRARY_PATH and CMAKE_INCLUDE_PATH if necessary
 3. `cmake -DAERO=1 .`
 4. `make -j 8`
